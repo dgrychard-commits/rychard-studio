@@ -150,7 +150,7 @@ def _player(d: dict, cases: list[dict]) -> str:
         f'          <div class="stage__media" data-media></div>\n'
         f'          <p class="stage__tags" aria-hidden="true"><span class="stagetag" data-tag="source">{esc(ui.get("source"))}</span><span class="stagetag stagetag--on" data-tag="studio">{esc(ui.get("studio"))}</span></p>\n'
         f'          <div class="stage__handle" data-handle role="slider" tabindex="0" aria-label="{esc(ui.get("divider"))}" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span class="stage__grip"><svg width="16" height="16" aria-hidden="true"><use href="#i-drag"/></svg></span></div>\n'
-        f'          <button type="button" class="stage__play" data-play aria-label="{play_label}"><svg class="stage__playicon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg><span class="stage__spin" aria-hidden="true"></span></button>\n'
+        f'          <button type="button" class="stage__play" data-play tabindex="-1" aria-label="{play_label}"><svg class="stage__playicon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg><span class="stage__spin" aria-hidden="true"></span></button>\n'
         f'          <div class="stage__notice" data-notice hidden><p data-msg role="status" aria-live="polite"></p><button type="button" class="btn btn--small btn--ghost" data-retry hidden><span class="btn__label">{esc(ui.get("retry"))}</span></button></div>\n'
         f'        </div>\n'
         f'        <div class="deck">\n'
@@ -198,7 +198,8 @@ def stamp(page: str, d: dict) -> str:
     import re
     out = re.sub(r'(<section class="section vault" id="vault"[^>]*\bdata-count=")[^"]*(")', lambda m: m.group(1) + str(n) + m.group(2), out)
     nav = esc(d.get("section", {}).get("nav_label") or d.get("section", {}).get("title"))
-    out = re.sub(r'(<a href="#vault" data-vault-nav>)[^<]*(</a>)', lambda m: m.group(1) + nav + m.group(2), out)
+    # the link to the vault is offered only while there is a case to open
+    out = re.sub(r'<a href="#vault" data-vault-nav(?: hidden)?>[^<]*</a>', lambda m: f'<a href="#vault" data-vault-nav{"" if n else " hidden"}>{nav}</a>', out)
     return out
 
 

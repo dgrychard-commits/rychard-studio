@@ -463,7 +463,7 @@ async def test_keyboard_only(br, base: str, rep: dict, files: dict, log: list):
     await page.evaluate("() => { const a = document.querySelector('.hero__actions a:last-child'); a && a.focus(); }")
     for _ in range(12):
         await page.keyboard.press("Tab")
-        info = await page.evaluate("() => { const e = document.activeElement; return e ? (e.getAttribute('data-play') !== null ? 'PLAY' : (e.getAttribute('aria-label') || e.innerText || e.tagName).trim().slice(0, 30)) : null; }")
+        info = await page.evaluate("() => { const e = document.activeElement; return e ? ((e.getAttribute('data-play') !== null || e.hasAttribute('data-toggle')) ? 'PLAY' : (e.getAttribute('aria-label') || e.innerText || e.tagName).trim().slice(0, 30)) : null; }")
         order.append(info)
         if info == "PLAY":
             reached = True
