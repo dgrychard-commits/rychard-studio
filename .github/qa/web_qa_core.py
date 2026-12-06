@@ -161,10 +161,10 @@ async def _scroll_through(page):
     vh = await page.evaluate("innerHeight")
     y = 0
     while y < h:
-        await page.evaluate(f"window.scrollTo(0, {y})")
+        await page.evaluate(f"window.scrollTo({{top: {y}, behavior: 'instant'}})")
         await page.wait_for_timeout(140)
         y += int(vh * 0.7)
-    await page.evaluate("window.scrollTo(0, 0)")
+    await page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
     await page.wait_for_timeout(500)
 
 
@@ -215,7 +215,10 @@ async def run_qa(url: str | None, site_dir: str | None, pages: list, lighthouse:
                 await _settle(page)
                 files[f"{tag}_{nome}_fold.jpg"] = _jpg(await page.screenshot(type="png"))
                 await _scroll_through(page)
+                # captura de pagina inteira: cabecalho fixo vira absoluto e o atalho de teclado some (senao aparecem no meio da tira)
+                st = await page.add_style_tag(content="header[data-header], .site-header { position: absolute !important; } .skip { display: none !important; }")
                 full = await page.screenshot(type="png", full_page=True)
+                await st.evaluate("e => e.remove()")
                 for i, t in enumerate(_tiles(full, int(h * dsf * (2.4 if w < 500 else 1.9)))):
                     files[f"{tag}_{nome}_full_{i + 1:02d}.jpg"] = t
                 if nome == "desktop":

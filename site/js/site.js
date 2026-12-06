@@ -240,6 +240,17 @@
   var hero = $("[data-hero]");
   getJSON("data/showcase.json").then(function (sc) {
     var h = sc && sc.hero;
+    var pslot = $("[data-portrait]");
+    if (pslot && sc && sc.portrait) {
+      var pim = doc.createElement("img");
+      pim.alt = "Portrait of Douglas Rychard"; pim.width = 72; pim.height = 72; pim.loading = "lazy"; pim.decoding = "async";
+      pim.src = sc.portrait + "-240.jpg"; pim.srcset = sc.portrait + "-240.jpg 240w, " + sc.portrait + "-480.jpg 480w"; pim.sizes = "72px";
+      pim.addEventListener("error", function () { $('[data-block="portrait"]').hidden = true; });
+      pslot.appendChild(pim);
+      $('[data-block="portrait"]').hidden = false;
+    }
+    var cap = $("[data-hero-caption]");
+    if (cap && h && typeof h.caption === "string") { cap.textContent = h.caption; cap.hidden = !h.caption; }
     if (!hero || !h) return;
     var label = $("[data-hero-status-label]");
     if (h.state !== "live" || !h.video) {
@@ -254,7 +265,7 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
       v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
       v.setAttribute("aria-label", "Showreel, muted");
-      if (h.poster) v.poster = h.poster;
+      if (h.poster) { var pw = h.poster_widths || [720]; v.poster = h.poster + "-" + pw[Math.min(1, pw.length - 1)] + ".jpg"; }
       v.src = h.video;
       v.addEventListener("playing", function () {
         hero.setAttribute("data-state", "live");
