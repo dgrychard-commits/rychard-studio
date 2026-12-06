@@ -50,7 +50,7 @@
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 24px); scrollbar-color: #2B2B30 var(--bg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.6; font-weight: 400;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; caret-color: var(--ink); }
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; overflow-wrap: break-word; caret-color: var(--ink); }
 ::selection { background: rgba(245, 243, 238, 0.18); color: var(--ink); }
 h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
@@ -69,6 +69,7 @@ strong { font-weight: 500; }
 .wrap { width: min(100% - 2 * var(--pad), 1200px); margin-inline: auto; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "ss09"; font-size: 0.94em; letter-spacing: -0.02em; white-space: nowrap; }
 
+.sep { font-style: normal; margin-inline: -0.2em -0.18em; }
 .skip { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 500; text-decoration: none; transform: translateY(-160%); }
 .skip:focus-visible { transform: none; outline-offset: 2px; }
 
@@ -218,7 +219,7 @@ strong { font-weight: 500; }
 .seg__opt:focus-visible { outline-offset: 1px; border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) { .seg__opt:hover { color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { .seg[data-ready] .seg__thumb { transition: none; } }
-@media (pointer: coarse) { .seg__opt { min-height: 44px; } }
+@media (max-width: 899px), (pointer: coarse) { .seg__opt { min-height: 44px; } }
 .seg--wide { display: flex; }
 .seg--wide .seg__opt { flex: 1 1 0; padding: 4px 10px; text-align: center; }
 @media (min-width: 560px) { .seg--wide { display: inline-flex; } .seg--wide .seg__opt { flex: none; padding: 0 16px; white-space: nowrap; } }
@@ -368,3 +369,8 @@ strong { font-weight: 500; }
   .site-header, .skip, .compare__handle { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* ------------------------------------------------------------------ hardening: content that arrives from data files never breaks the layout */
+.hero__copy, .compare-copy, .offer__copy, .core__head, .core__panel, .track, .pricebox, .site-footer__in > *, .cta__in > * { min-width: 0; }
+.clients li, .quote blockquote, .quote figcaption, .cta__avail, [data-email], [data-legal], .site-footer__credits { overflow-wrap: anywhere; }
+.brand__name, .seg__opt[data-currency] { white-space: nowrap; }

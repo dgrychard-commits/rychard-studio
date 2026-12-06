@@ -124,6 +124,14 @@
       default: return null;
     }
   }
+  function putNum(el, text) {
+    /* thousands separator gets its own element so the wide monospace comma can be tightened */
+    var bits = text.split(",");
+    bits.forEach(function (b, i) {
+      if (i) { var sep = doc.createElement("i"); sep.className = "sep"; sep.textContent = ","; el.appendChild(sep); }
+      el.appendChild(doc.createTextNode(b));
+    });
+  }
   function swap(el, apply) {
     /* quick dip so the eye registers the change; no movement */
     if (reduceMotion.matches || !el.animate || !el.hasAttribute("data-live")) { apply(); el.setAttribute("data-live", ""); return; }
@@ -136,7 +144,7 @@
       var v = lookup(el.getAttribute("data-price"));
       if (v === null || v === undefined) return;
       var text = fmt(v, state.currency);
-      if (el.textContent !== text) swap(el, function () { el.textContent = text; }); else el.setAttribute("data-live", "");
+      if (el.textContent !== text) swap(el, function () { el.textContent = ""; putNum(el, text); }); else el.setAttribute("data-live", "");
     });
     $$("[data-price-rich]").forEach(function (el) {
       var v = lookup(el.getAttribute("data-price-rich"));
@@ -149,7 +157,7 @@
         s.className = "price__cur";
         s.textContent = p.cur;
         el.appendChild(s);
-        el.appendChild(doc.createTextNode(p.num));
+        putNum(el, p.num);
       });
     });
     $$("[data-price-text]").forEach(function (el) {

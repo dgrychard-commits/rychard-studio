@@ -5,11 +5,16 @@
     "peca": "reel05",
     "status_label": "Showreel in final grade",
     "still": "media/hero-still",
-    "still_widths": [480, 720, 1080],
+    "still_widths": [
+      480,
+      720,
+      1080
+    ],
     "video": "",
     "poster": "",
     "credit": "Mind Pump Show, CC BY",
-    "updated_on": "2026-12-06"
+    "updated_on": "2026-12-06",
+    "caption": "Demo edit on CC BY footage. Source: Mind Pump Show. Not a client."
   },
   "pieces": [],
   "portrait": ""
