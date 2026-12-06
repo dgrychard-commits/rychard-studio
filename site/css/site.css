@@ -477,3 +477,11 @@ strong { font-weight: 500; }
   .director { grid-template-columns: auto minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); }
   .director__photo { width: clamp(220px, 22vw, 280px); }
 }
+
+/* phones: a card with no video is a compact typographic poster, not a 9:16 empty field */
+@media (max-width: 779px) {
+  .case__stage--type { aspect-ratio: auto; gap: 20px; padding: 24px 24px 24px; }
+  .case__stage--type .case__big { font-size: 4.5rem; line-height: 0.9; }
+  .case__stage--type::before { inset: 10px; }
+  .case__stage--type .case__foot .case__title { font-size: 1.75rem; }
+}
