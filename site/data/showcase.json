@@ -3,7 +3,7 @@
   "hero": {
     "state": "final_grade",
     "peca": "reel05",
-    "status_label": "Showreel in final grade",
+    "status_label": "",
     "still": "media/hero-still",
     "still_widths": [
       480,

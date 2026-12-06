@@ -104,7 +104,11 @@ function lookup(key) {
     case "core.saving": return k.saving;
     case "core.per_piece": return k.per_piece;
     case "core.includes": return lv.includes;
-    default: return null;
+    default: {
+      const m = /^core\.l(\d+)\.monthly$/.exec(key);                 /* the monthly price of one named level */
+      const l = m && pricing.core8.levels.find((x) => x.level === Number(m[1]));
+      return l ? l.by_currency[c].monthly : null;
+    }
   }
 }
 function putNum(el, text) {
@@ -243,11 +247,12 @@ getJSON("data/showcase.json").then((sc) => {
   if (cap && h && typeof h.caption === "string") { cap.textContent = h.caption; cap.hidden = !h.caption; }
   if (!hero || !h) return;
   const label = $("[data-hero-status-label]");
+  const status = $("[data-hero-status]");
   if (h.state !== "live" || !h.video) {
-    if (label && h.status_label) label.textContent = h.status_label;
+    if (label) label.textContent = h.status_label || "";
+    if (status) status.hidden = !h.status_label;               /* no label, no chip: the caption under the frame says what the picture is */
     return;
   }
-  const status = $("[data-hero-status]");
   const conn = navigator.connection || {};
   const start = () => {
     const v = doc.createElement("video");

@@ -28,7 +28,7 @@ export function mount(root, seg) {
   const data = JSON.parse($("[data-vault-data]").textContent);
   const ui = data.ui || {};
   const el = {
-    stage: $("[data-stage]"), media: $("[data-media]"), handle: $("[data-handle]"), play: $("[data-play]"), toggle: $("[data-toggle]"),
+    deck: $(".deck"), stage: $("[data-stage]"), media: $("[data-media]"), handle: $("[data-handle]"), play: $("[data-play]"), toggle: $("[data-toggle]"),
     toggleIcon: $("[data-toggle-icon]"), playIcon: $("[data-play] use"), scrub: $("[data-scrub]"), time: $("[data-time]"), sound: $("[data-sound]"),
     view: $("[data-view]"), viewRow: $("[data-view-row]"), note: $("[data-note]"), notice: $("[data-notice]"), msg: $("[data-msg]"), retry: $("[data-retry]"),
     tagSource: $('[data-tag="source"]'), tagStudio: $('[data-tag="studio"]'),
@@ -56,9 +56,13 @@ export function mount(root, seg) {
     el.playIcon.setAttribute("href", s === "ended" ? "#i-replay" : "#i-play");
     el.play.setAttribute("aria-label", s === "ended" ? ui.replay || "" : fill(ui.play_case, { title: item.title }));
     const live = s === "playing" || s === "paused" || s === "ended";
-    const big = s === "idle" || s === "loading" || s === "ended";         /* the large button exists only while it is shown: focus never sits on something invisible */
-    if (!big && document.activeElement === el.play) (s === "error" ? el.retry : el.toggle).focus({ preventScroll: true });
+    const big = s === "idle" || s === "loading";                         /* one play control at a time: the large one before the case starts, the small one after */
+    const held = document.activeElement === el.play;
+    el.toggle.hidden = big;
+    el.retry.hidden = s !== "error";
+    if (!big && held) (s === "error" ? el.retry : el.toggle).focus({ preventScroll: true });
     el.play.hidden = !big;
+    if (el.deck) el.deck.inert = s === "error";                           /* nothing in the deck can act on a case that did not load */
     el.handle.hidden = !(live && mode === "dual");
     el.scrub.disabled = !live;
     root.toggleAttribute("data-live", live);

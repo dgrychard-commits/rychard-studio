@@ -30,7 +30,7 @@ from web_qa_core import _jpg, _scroll_through, _settle  # noqa: E402
 CLIP_S = 8
 VIEWPORTS = [("m390", 390, 844, 2), ("d1440", 1440, 900, 1)]
 SECTIONS = ["#vault", "#work", "#fit", "#pilot", "#core", "#process", "#start", "footer.site-footer"]
-FONTS = [("A", ""), ("B", "newsreader"), ("C", "gloock")]          # o revisor ve so as letras
+FONTS = []          # a fonte display foi escolhida na rodada 1 (Newsreader Display); sem variantes
 FONT_SNIPPET = """<style>
 @font-face { font-family: "Newsreader Display"; src: url("fonts/qa/Newsreader-Display.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: "Newsreader Display"; src: url("fonts/qa/Newsreader-DisplayItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
@@ -42,7 +42,7 @@ html.font-gloock { --display: "Gloock", Georgia, serif; --display-track: -0.022e
 """
 FIXTURE_CASES = [
     ("qa-case-1", "Podcast answer, rebuilt", "authority",
-     "One answer from a long-form podcast, re-framed for vertical, placed in a built 3D set, captioned and mastered.", "Studio demo. Source: Mind Pump Show (CC BY).", True),
+     "One answer from a long-form podcast, recut for vertical, placed in a built 3D set, captioned and mastered.", "Studio demo. Source: Mind Pump Show (CC BY).", True),
     ("qa-case-2", "Founder update, directed", "authority",
      "Placeholder entry used only by the QA run. It shows how a second case sits in the index.", "", False),
     ("qa-case-3", "Product ad, two hooks", "direct-response",

@@ -20,13 +20,13 @@
     "divider_value": "{source}% source, {studio}% studio",
     "position": "Position in the case",
     "sound": "Sound",
-    "sound_off": "Off",
+    "sound_off": "OFF",
     "picture": "Picture",
     "single_stream_note": "On this device the two pictures play one at a time. Switching keeps the timecode."
   },
   "empty": {
     "status": "First cases in final grade",
-    "body": "Nothing enters the vault until it passes both review gates, so it opens with finished work only. Each case will carry the three things below.",
+    "body": "A case enters the vault only when it is finished and approved, so the vault opens with final work. Each case will carry the three things below.",
     "points": [
       {"term": "Picture", "text": "Source and studio master in sync, with a divider you drag across the frame."},
       {"term": "Sound", "text": "One switch between the raw microphone and the master at −14 LUFS."},

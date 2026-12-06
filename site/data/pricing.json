@@ -67,7 +67,7 @@
    {
     "level": 4,
     "label": "Brand graphics",
-    "includes": "Rhythm cut, captions, licensed B-roll and motion graphics built on your brand tokens.",
+    "includes": "Rhythm cut, captions, licensed B-roll and motion graphics in your brand colours and type.",
     "by_currency": {
      "GBP": {
       "monthly": 960.0,
@@ -98,7 +98,7 @@
    {
     "level": 5,
     "label": "Depth and matte",
-    "includes": "Everything in Brand graphics, plus subject matte, depth separation and the two-gate review.",
+    "includes": "Everything in Brand graphics, plus subject matte, depth separation and a second review before delivery.",
     "by_currency": {
      "GBP": {
       "monthly": 1220.0,
