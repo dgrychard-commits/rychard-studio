@@ -308,7 +308,10 @@ async def capture_player(br, bases: dict, files: dict, rep: dict, log: list):
             await page.wait_for_timeout(400)
             await page.evaluate("() => document.activeElement && document.activeElement.blur()")
         rep.setdefault("capturas", {})[f"player_{tag}_2_playing"] = await probe(page)
-        files[f"player_{tag}_2_playing.jpg"] = await shot(page.locator("#vault"))
+        await page.evaluate("() => { const p = document.querySelector('.vault__player'); if (!p) return; const r = p.getBoundingClientRect(); const top = r.height + 24 > innerHeight ? r.top - 12 : r.top - (innerHeight - r.height) / 2; scrollBy(0, top); }")
+        await page.wait_for_timeout(250)
+        files[f"player_{tag}_2_playing.jpg"] = _jpg(await page.screenshot(type="png"))            # a janela, sem rolar: o player segue tocando
+        rep["capturas"][f"player_{tag}_2_playing"]["estado_na_foto"] = (await probe(page))["state"]
         await ctx.close()
         # erro
         ctx, page = await open_page(br, bases["verr"], vp, log)
@@ -336,7 +339,10 @@ async def capture_player(br, bases: dict, files: dict, rep: dict, log: list):
         await page.wait_for_timeout(900)
         await page.evaluate("() => document.activeElement && document.activeElement.blur()")
     rep["capturas"]["player_m390_5_plan_b"] = await probe(page)
-    files["player_m390_5_plan_b.jpg"] = await shot(page.locator("#vault"))
+    await page.evaluate("() => { const p = document.querySelector('.vault__player'); if (!p) return; const r = p.getBoundingClientRect(); const top = r.height + 24 > innerHeight ? r.top - 12 : r.top - (innerHeight - r.height) / 2; scrollBy(0, top); }")
+    await page.wait_for_timeout(250)
+    files["player_m390_5_plan_b.jpg"] = _jpg(await page.screenshot(type="png"))
+    rep["capturas"]["player_m390_5_plan_b"]["estado_na_foto"] = (await probe(page))["state"]
     await ctx.close()
 
 
@@ -418,6 +424,13 @@ async def test_dual(br, base: str, rep: dict, log: list):
     await page.keyboard.press("ArrowRight")
     await page.wait_for_timeout(700)
     pb = await probe(page)
+    depois = []
+    for _ in range(6):
+        await page.wait_for_timeout(150)
+        px = await probe(page)
+        if px["state"] == "playing":
+            depois.append(round(abs(px["t"][0] - px["t"][1]), 3))
+    T["sincronia_apos_trocar_o_som"] = {"deltas_s": depois, "ok": bool(depois) and depois[-1] <= 0.05}
     T["som_tocando"] = {"raw": {"state": pa["state"], "muted": dict(zip(pa["side"], pa["muted"])), "delta_s": round(abs(pa["t"][0] - pa["t"][1]), 3)},
                         "studio": {"state": pb["state"], "muted": dict(zip(pb["side"], pb["muted"])), "delta_s": round(abs(pb["t"][0] - pb["t"][1]), 3)},
                         "ok": pa["state"] in ("playing", "ended") and pb["state"] in ("playing", "ended") and sum(not m for m in pa["muted"]) == 1 and sum(not m for m in pb["muted"]) == 1}
@@ -572,7 +585,7 @@ async def run(site: Path, work: Path) -> dict:
     bases = {name: serve(str(work / name), 8090 + i) for i, name in enumerate(("v0", "v1", "v3", "verr"))}
     files, log = {}, []
     async with async_playwright() as p:
-        br = await p.chromium.launch(args=["--no-sandbox"])
+        br = await p.chromium.launch(args=["--no-sandbox", "--font-render-hinting=none"])
         steps = [("secoes", capture_sections(br, bases["v0"], files, rep, log)), ("fontes", capture_fonts(br, bases["v0"], files, log)),
                  ("estrutura", test_structure(br, bases, rep, log)), ("player_fotos", capture_player(br, bases, files, rep, log)),
                  ("dual", test_dual(br, bases["v1"], rep, log)), ("teclado", test_keyboard_only(br, bases["v1"], rep, files, log)),
@@ -587,7 +600,7 @@ async def run(site: Path, work: Path) -> dict:
     rep["resumo"] = {k: (rep.get(k) or {}).get("ok") for k in ("estrutura", "so_teclado", "troca_de_case", "plano_b", "erro")}
     d = rep.get("dual") or {}
     rep["resumo"].update({f"dual.{k}": (d.get(k) or {}).get("ok") if isinstance(d.get(k), dict) else d.get(k)
-                          for k in ("tocou", "mudo_por_padrao", "sincronia", "divisor_teclado", "divisor_arrasto", "toque_no_quadro", "som_teclado", "som_tocando", "fim_e_repeticao", "barra_de_tempo", "um_player")})
+                          for k in ("tocou", "mudo_por_padrao", "sincronia", "sincronia_apos_trocar_o_som", "divisor_teclado", "divisor_arrasto", "toque_no_quadro", "som_teclado", "som_tocando", "fim_e_repeticao", "barra_de_tempo", "um_player")})
     files["gate_report.json"] = json.dumps(rep, indent=1, ensure_ascii=False).encode("utf-8")
     return files
 

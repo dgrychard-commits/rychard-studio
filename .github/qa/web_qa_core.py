@@ -199,7 +199,7 @@ async def run_qa(url: str | None, site_dir: str | None, pages: list, lighthouse:
         base += "/"
     files, rep = {}, {"base": url or "local (pasta servida na maquina de QA)", "quando": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "paginas": {}}
     async with async_playwright() as p:
-        br = await p.chromium.launch(args=["--no-sandbox"])
+        br = await p.chromium.launch(args=["--no-sandbox", "--font-render-hinting=none"])
         chrome = p.chromium.executable_path
         for pg in pages:
             target = base + pg.lstrip("/")

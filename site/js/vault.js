@@ -8,7 +8,7 @@
    Everything shown (titles, labels, messages) comes from the JSON block stamped into the page from data/portfolio_cases.json. */
 
 const SYNC_HARD = 0.05;      /* s: beyond this the follower is re-seated on the clock */
-const SYNC_SOFT = 0.012;     /* s: beyond this a muted follower is nudged by 2% */
+const SYNC_SOFT = 0.012;     /* s: beyond this a muted follower is nudged, by 8% at most */
 const LOAD_TIMEOUT = 15000;
 const HAS_RVFC = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
@@ -39,7 +39,7 @@ export function mount(root, seg) {
   let view = "studio";          /* ab mode: which picture is on screen */
   let pos = 50;                 /* dual mode: % of the frame showing the source */
   let m = null;                 /* media of the current case, built on first play */
-  let wantPlay = false, scrubbing = false, loadTimer = 0, kicks = 0, lastUi = 0, raf = 0;
+  let wantPlay = false, scrubbing = false, loadTimer = 0, kicks = 0, lastUi = 0, raf = 0, gen = 0;
 
   /* ------------------------------------------------------------------ state */
   function setState(s, message) {
@@ -90,8 +90,8 @@ export function mount(root, seg) {
       e.addEventListener("error", () => fail());
       e.addEventListener("playing", () => { m && m.ready.add(e); settle(); });
       e.addEventListener("pause", () => onSystemPause(e));
-      e.addEventListener("waiting", () => { if (state === "playing" && e === clockOf()) root.setAttribute("data-buffering", ""); });
-      e.addEventListener("ended", () => { if (e === clockOf() || e === m.studio) finish(); });
+      e.addEventListener("waiting", () => { if (m && state === "playing" && e === clockOf()) root.setAttribute("data-buffering", ""); });
+      e.addEventListener("ended", () => { if (m && (e === clockOf() || e === m.studio)) finish(); });
     });
     el.media.append(studio, source);
     paint();
@@ -154,7 +154,7 @@ export function mount(root, seg) {
     if (!active().every((e) => m.ready.has(e) && !e.paused)) return;
     clearTimeout(loadTimer);
     root.removeAttribute("data-buffering");
-    if (state !== "playing") { setState("playing"); loop(); }
+    if (state !== "playing") { setState("playing"); startLoop(); }
   }
   function finish() {
     if (state === "ended" || !m) return;
@@ -194,24 +194,27 @@ export function mount(root, seg) {
     const v = clockOf(); try { v.currentTime = t; } catch (_) { /* keeps its own time */ }
     setState(state);
     if (wantPlay) { const p = v.play(); if (p && p.catch) p.catch(() => fail()); }
+    startLoop();
   }
 
   /* ------------------------------------------------------------------ sync and clock read-out */
-  function loop() {
-    if (!m || state !== "playing") return;
+  /* One loop at a time. It rides the frames of the picture on screen, so it is restarted whenever that picture changes. */
+  function startLoop() { gen += 1; loop(gen); }
+  function loop(g) {
+    if (g !== gen || !m || state !== "playing") return;
     const c = clockOf(), t = c.currentTime, now = performance.now();
     if (mode === "dual" && !scrubbing) {
       m.all.forEach((e) => {
         if (e === c || e.seeking) return;
         const d = e.currentTime - t;
         if (Math.abs(d) > SYNC_HARD && now - (e._seated || 0) > 400) { e._seated = now; e.playbackRate = 1; try { e.currentTime = t; } catch (_) { /* not seekable yet */ } }
-        else if (Math.abs(d) > SYNC_SOFT && e.muted) e.playbackRate = d > 0 ? 0.98 : 1.02;
+        else if (Math.abs(d) > SYNC_SOFT && e.muted) e.playbackRate = 1 - Math.max(-0.08, Math.min(0.08, d * 1.6));   /* a silent picture closes the gap in well under a second */
         else if (e.playbackRate !== 1) e.playbackRate = 1;
       });
     }
     if (now - lastUi > 200 && !scrubbing) { lastUi = now; paintTime(t); }
     const v = mode === "ab" ? c : m.studio;
-    if (HAS_RVFC && v.tagName === "VIDEO") v.requestVideoFrameCallback(loop); else raf = requestAnimationFrame(loop);
+    if (HAS_RVFC && v.tagName === "VIDEO") v.requestVideoFrameCallback(() => loop(g)); else raf = requestAnimationFrame(() => loop(g));
   }
   function paintTime(t) {
     const dur = (m && clockOf().duration) || item.duration;
@@ -307,7 +310,7 @@ export function mount(root, seg) {
     if (mode === "ab" && next !== "off") { setView(next === "raw" ? "source" : "studio", true); return; }
     if (!m) return;
     const c = clockOf();                                           /* the new audible element becomes the clock: seat it first */
-    if (Math.abs(c.currentTime - before) > SYNC_SOFT) { try { c.currentTime = before; } catch (_) { /* keeps its own time */ } }
+    if (Math.abs(c.currentTime - before) > SYNC_HARD) { try { c.currentTime = before; } catch (_) { /* keeps its own time */ } }
     applySound();
   }
   function setView(next, fromSound) {
@@ -324,7 +327,7 @@ export function mount(root, seg) {
       applySound();
       if (wantPlay) {
         m.ready.delete(now);
-        const swap = () => { if (prev && clockOf() === now) { prev.pause(); applyView(); settle(); } };
+        const swap = () => { if (prev && m && clockOf() === now) { prev.pause(); applyView(); settle(); startLoop(); } };
         now.addEventListener("playing", swap, { once: true });
         const p = now.play(); if (p && p.catch) p.catch(() => fail());
       } else { prev.pause(); applyView(); }
@@ -339,7 +342,8 @@ export function mount(root, seg) {
     const next = data.cases.find((c) => c.id === id);
     if (!next || next === item) return;
     teardown();
-    item = next; wantPlay = false; pos = 50;
+    item = next; wantPlay = false; pos = 50; view = "studio";
+    if (mode === "ab") seg.setChecked(el.view, el.view.querySelector('[data-view-opt="studio"]'));
     rows.forEach((r) => r.setAttribute("aria-pressed", r.getAttribute("data-case") === id ? "true" : "false"));
     const img = $("[data-poster]"), wrap = $("[data-poster-wrap]");
     if (wrap) wrap.querySelectorAll("source").forEach((s) => { const k = s.type.split("/")[1]; if (item.poster.sets[k]) s.srcset = item.poster.sets[k]; else s.remove(); });
