@@ -28,14 +28,11 @@
   "delivery_business_days": 5,
   "credit_pct": 100,
   "credit_days": 7,
-  "credit_from": "calendar days of Pilot delivery",
   "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the £690 credited if upgrading to Core 8 within 7 days).",
-  "delivery_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days.",
   "by_currency": {
    "GBP": {
     "price": 690.0,
     "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the £690 credited if upgrading to Core 8 within 7 days).",
-    "credit_text": "100% of the £690 is credited if you upgrade to Core 8 within 7 calendar days of Pilot delivery.",
     "singles_total": 760.0,
     "single_each": 190.0,
     "saving": 70.0
@@ -43,7 +40,6 @@
    "EUR": {
     "price": 790.0,
     "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the €790 credited if upgrading to Core 8 within 7 days).",
-    "credit_text": "100% of the €790 is credited if you upgrade to Core 8 within 7 calendar days of Pilot delivery.",
     "singles_total": 920.0,
     "single_each": 230.0,
     "saving": 130.0
@@ -51,7 +47,6 @@
    "USD": {
     "price": 890.0,
     "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the $890 credited if upgrading to Core 8 within 7 days).",
-    "credit_text": "100% of the $890 is credited if you upgrade to Core 8 within 7 calendar days of Pilot delivery.",
     "singles_total": 1000.0,
     "single_each": 250.0,
     "saving": 110.0
@@ -67,7 +62,7 @@
    {
     "level": 4,
     "label": "Brand graphics",
-    "includes": "Rhythm cut, captions, licensed B-roll and motion graphics in your brand colours and type.",
+    "includes": "Rhythm cut, captions, licensed B-roll and motion graphics built on your brand tokens.",
     "by_currency": {
      "GBP": {
       "monthly": 960.0,
@@ -98,7 +93,7 @@
    {
     "level": 5,
     "label": "Depth and matte",
-    "includes": "Everything in Brand graphics, plus subject matte, depth separation and a second review before delivery.",
+    "includes": "Everything in Brand graphics, plus subject matte, depth separation and the two-gate review.",
     "by_currency": {
      "GBP": {
       "monthly": 1220.0,
@@ -158,9 +153,5 @@
     }
    }
   ]
- },
- "founding": {
-  "total": 5,
-  "open": true
  }
 }

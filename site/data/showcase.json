@@ -3,7 +3,7 @@
   "hero": {
     "state": "final_grade",
     "peca": "reel05",
-    "status_label": "",
+    "status_label": "Showreel in final grade",
     "still": "media/hero-still",
     "still_widths": [
       480,
@@ -14,7 +14,7 @@
     "poster": "",
     "credit": "Mind Pump Show, CC BY",
     "updated_on": "2026-12-06",
-    "caption": "Studio demo. Source: Mind Pump Show (CC BY)."
+    "caption": "Demo edit on CC BY footage. Source: Mind Pump Show. "
   },
   "pieces": [],
   "portrait": ""
