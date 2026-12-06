@@ -422,9 +422,11 @@ strong { font-weight: 500; }
 .case__play { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 500; line-height: 1; transition: transform 140ms var(--ease-ui), background-color 140ms ease; }
 .case__play:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .case__play:hover { background: #FFFFFF; } }
-.case__stage--type { display: grid; align-content: space-between; padding: clamp(20px, 3vw, 28px); background: var(--bg-1); }
+.case__stage--type { display: grid; align-content: space-between; gap: 24px; padding: clamp(20px, 3vw, 28px); background: var(--bg-1); }
 .case__stage--type::before { content: ""; position: absolute; inset: 12px; border-radius: calc(var(--r-frame) - 8px); box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; }
 .case__big { position: relative; font-family: var(--serif); font-size: clamp(6.5rem, 5rem + 6vw, 9.5rem); line-height: 0.82; letter-spacing: -0.03em; color: var(--ink); }
+.case__foot { position: relative; display: grid; gap: 10px; justify-items: start; }
+.case__foot .case__title { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
 .case__tag { position: relative; justify-self: start; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hair-2); }
 .case__meta { display: grid; gap: 6px; }
 .case__no { font-size: 0.8125rem; color: var(--ink-3); }
@@ -433,8 +435,6 @@ strong { font-weight: 500; }
 .case__credit { margin-top: 4px; color: var(--ink-3); }
 .case .compare { cursor: ew-resize; }
 .case .player { margin-top: 12px; }
-.case[data-playing] .case__stage { overflow: visible; box-shadow: none; background: none; }
-.case[data-playing] .case__stage::after { display: none; }
 @media (min-width: 780px) {
   .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
   .case { width: auto; }

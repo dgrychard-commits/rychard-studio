@@ -107,12 +107,15 @@ def card(c: dict, n: int, ui: dict) -> str:
                  f' data-studio-label="{esc(c.get("studio_audio_label") or ui.get("studio_audio_label") or DEFAULT_UI["studio_audio_label"])}"')
     else:
         stage = (f'<div class="case__stage case__stage--type" data-case-stage><span class="case__big" aria-hidden="true">{num}</span>'
-                 f'<span class="case__tag">{esc(pending)}</span></div>')
+                 f'<div class="case__foot"><h3 class="case__title">{title}</h3><p class="case__line">{line}</p><span class="case__tag">{esc(pending)}</span></div></div>')
         attrs = " data-pending"
     no = "" if "data-pending" in attrs else f'<p class="case__no num">{num}</p>'
     credit = f'<p class="credit case__credit">{esc(c["credit"])}</p>' if str(c.get("credit") or "").strip() and has_media(c) else ""
-    return (f'    <li class="case" data-reveal data-case="{esc(c["id"])}"{attrs}>\n      {stage}\n'
-            f'      <div class="case__meta">{no}<h3 class="case__title">{title}</h3><p class="case__line">{line}</p>{credit}</div>\n    </li>')
+    open_li = f'    <li class="case" data-reveal data-case="{esc(c["id"])}"{attrs}>'
+    if "data-pending" in attrs:
+        return open_li + "\n      " + stage + "\n    </li>"
+    meta = f'<div class="case__meta">{no}<h3 class="case__title">{title}</h3><p class="case__line">{line}</p>{credit}</div>'
+    return open_li + "\n      " + stage + "\n      " + meta + "\n    </li>"
 
 
 def render(d: dict) -> str:
