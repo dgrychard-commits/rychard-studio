@@ -22,11 +22,11 @@
     "sound": "Sound",
     "sound_off": "OFF",
     "picture": "Picture",
-    "single_stream_note": "On this device the two pictures play one at a time. Switching keeps the timecode."
+    "single_stream_note": "One picture at a time on this device. Switching keeps the timecode."
   },
   "empty": {
     "status": "First cases in final grade",
-    "body": "A case enters the vault only when it is finished and approved, so the vault opens with final work. Each case will carry the three things below.",
+    "body": "A case enters the vault only when it is finished and approved.",
     "points": [
       {"term": "Picture", "text": "Source and studio master in sync, with a divider you drag across the frame."},
       {"term": "Sound", "text": "One switch between the raw microphone and the master at −14 LUFS."},

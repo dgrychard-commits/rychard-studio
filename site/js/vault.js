@@ -56,9 +56,8 @@ export function mount(root, seg) {
     el.playIcon.setAttribute("href", s === "ended" ? "#i-replay" : "#i-play");
     el.play.setAttribute("aria-label", s === "ended" ? ui.replay || "" : fill(ui.play_case, { title: item.title }));
     const live = s === "playing" || s === "paused" || s === "ended";
-    const big = s === "idle" || s === "loading";                         /* one play control at a time: the large one before the case starts, the small one after */
+    const big = s === "idle" || s === "loading";                         /* the large play sits on the poster until the case starts; the transport button stays in the bar in every state */
     const held = document.activeElement === el.play;
-    el.toggle.hidden = big;
     el.retry.hidden = s !== "error";
     if (!big && held) (s === "error" ? el.retry : el.toggle).focus({ preventScroll: true });
     el.play.hidden = !big;

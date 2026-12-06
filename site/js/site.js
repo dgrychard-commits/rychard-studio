@@ -104,6 +104,7 @@ function lookup(key) {
     case "core.saving": return k.saving;
     case "core.per_piece": return k.per_piece;
     case "core.includes": return lv.includes;
+    case "core.level_name": return lv.label;
     default: {
       const m = /^core\.l(\d+)\.monthly$/.exec(key);                 /* the monthly price of one named level */
       const l = m && pricing.core8.levels.find((x) => x.level === Number(m[1]));
@@ -112,7 +113,7 @@ function lookup(key) {
   }
 }
 function putNum(el, text) {
-  /* the thousands separator gets its own element so the wide monospace comma can be tightened */
+  /* the thousands separator keeps its own element, as the publish step writes it */
   text.split(",").forEach((b, i) => {
     if (i) { const sep = doc.createElement("i"); sep.className = "sep"; sep.textContent = ","; el.appendChild(sep); }
     el.appendChild(doc.createTextNode(b));

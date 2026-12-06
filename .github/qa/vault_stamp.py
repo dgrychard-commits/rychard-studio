@@ -111,22 +111,17 @@ def _head(d: dict) -> str:
 
 
 def _empty(d: dict) -> str:
-    e, ui = d.get("empty", {}), d.get("ui", {})
+    """No published case: a short strip that says what is coming and why it is not there yet. No stand-in device, no stand-in footage."""
+    e, s = d.get("empty", {}), d.get("section", {})
     rows = "".join(f'<div><dt>{esc(p.get("term"))}</dt><dd>{esc(p.get("text"))}</dd></div>' for p in e.get("points", []))
     return (
-        '    <div class="vault__grid vault__grid--empty" data-reveal>\n'
-        + _head(d) +
-        '      <div class="vault__player">\n'
-        '        <div class="stage stage--idle" aria-hidden="true">\n'
-        '          <span class="stage__half stage__half--source"></span><span class="stage__half stage__half--studio"></span>\n'
-        '          <span class="stage__seam"></span>\n'
-        '        </div>\n'
-        '      </div>\n'
-        '      <div class="vault__side">\n'
+        '    <div class="vault__strip" data-reveal>\n'
+        f'      <h2 class="title" id="vault-title">{esc(s.get("title"))}</h2>\n'
+        '      <div class="vault__status">\n'
         f'        <p class="vault__state"><span class="pulse" aria-hidden="true"></span>{esc(e.get("status"))}</p>\n'
-        f'        <p class="body">{esc(e.get("body"))}</p>\n'
-        f'        <dl class="spec">{rows}</dl>\n'
+        f'        <p class="vault__why">{esc(e.get("body"))}</p>\n'
         '      </div>\n'
+        f'      <dl class="vault__points">{rows}</dl>\n'
         '    </div>\n')
 
 

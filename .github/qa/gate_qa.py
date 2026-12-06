@@ -29,7 +29,7 @@ from web_qa_core import _jpg, _scroll_through, _settle  # noqa: E402
 
 CLIP_S = 8
 VIEWPORTS = [("m390", 390, 844, 2), ("d1440", 1440, 900, 1)]
-SECTIONS = ["#vault", "#work", "#fit", "#pilot", "#core", "#process", "#start", "footer.site-footer"]
+SECTIONS = ["#vault", "#process", "#work", "#fit", "#pilot", "#core", "#start", "footer.site-footer"]
 FONTS = []          # a fonte display foi escolhida na rodada 1 (Newsreader Display); sem variantes
 FONT_SNIPPET = """<style>
 @font-face { font-family: "Newsreader Display"; src: url("fonts/qa/Newsreader-Display.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }

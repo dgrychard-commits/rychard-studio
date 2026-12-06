@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/Newsreader-Display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" imagesizes="(min-width: 900px) 328px, (min-width: 600px) 340px, 74vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" imagesizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
@@ -55,10 +55,10 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#vault" data-vault-nav>Case Vault</a>
+      <a href="#process">Process</a>
       <a href="#fit">Who we take on</a>
       <a href="#pilot">Pilot</a>
       <a href="#core">Core 8</a>
-      <a href="#process">Process</a>
     </nav>
     <a class="btn btn--small btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request <span class="wide-only">Studio </span>Allocation</span></a>
   </div>
@@ -84,9 +84,9 @@
       <div class="frame" data-hero data-state="final_grade">
         <!-- stamp:hero:start -->
         <picture>
-          <source type="image/avif" srcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" sizes="(min-width: 900px) 328px, (min-width: 600px) 340px, 74vw">
-          <source type="image/webp" srcset="media/hero-still-480.webp 480w, media/hero-still-720.webp 720w, media/hero-still-1080.webp 1080w" sizes="(min-width: 900px) 328px, (min-width: 600px) 340px, 74vw">
-          <img class="frame__media" src="media/hero-still-720.jpg" srcset="media/hero-still-480.jpg 480w, media/hero-still-720.jpg 720w, media/hero-still-1080.jpg 1080w" sizes="(min-width: 900px) 328px, (min-width: 600px) 340px, 74vw" width="1080" height="1920" alt="Still from a directed vertical video: a bearded man in a grey shirt speaks beside a studio microphone against a dark set, with the word concierge set in large type across the frame." fetchpriority="high" decoding="async">
+          <source type="image/avif" srcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw">
+          <source type="image/webp" srcset="media/hero-still-480.webp 480w, media/hero-still-720.webp 720w, media/hero-still-1080.webp 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw">
+          <img class="frame__media" src="media/hero-still-720.jpg" srcset="media/hero-still-480.jpg 480w, media/hero-still-720.jpg 720w, media/hero-still-1080.jpg 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw" width="1080" height="1920" alt="Still from a directed vertical video: a bearded man in a grey shirt speaks beside a studio microphone against a dark set, with the word concierge set in large type across the frame." fetchpriority="high" decoding="async">
         </picture>
         <!-- stamp:hero:end -->
         <p class="frame__status" data-hero-status data-on-media hidden><span class="pulse" aria-hidden="true"></span><span data-hero-status-label></span></p>
@@ -100,36 +100,62 @@
 <section class="section vault" id="vault" aria-labelledby="vault-title" data-vault data-count="0">
   <div class="wrap">
     <!-- stamp:vault:start -->
-    <div class="vault__grid vault__grid--empty" data-reveal>
-      <div class="vault__head">
-        <h2 class="title" id="vault-title">Case Vault</h2>
-        <p class="body">Each case plays the source footage against the studio master, frame for frame. Drag the divider across the picture and switch the sound between the raw microphone and the master.</p>
-      </div>
-      <div class="vault__player">
-        <div class="stage stage--idle" aria-hidden="true">
-          <span class="stage__half stage__half--source"></span><span class="stage__half stage__half--studio"></span>
-          <span class="stage__seam"></span>
-        </div>
-      </div>
-      <div class="vault__side">
+    <div class="vault__strip" data-reveal>
+      <h2 class="title" id="vault-title">Case Vault</h2>
+      <div class="vault__status">
         <p class="vault__state"><span class="pulse" aria-hidden="true"></span>First cases in final grade</p>
-        <p class="body">A case enters the vault only when it is finished and approved, so the vault opens with final work. Each case will carry the three things below.</p>
-        <dl class="spec"><div><dt>Picture</dt><dd>Source and studio master in sync, with a divider you drag across the frame.</dd></div><div><dt>Sound</dt><dd>One switch between the raw microphone and the master at −14 LUFS.</dd></div><div><dt>Credit</dt><dd>Where the footage came from, shown beside the player.</dd></div></dl>
+        <p class="vault__why">A case enters the vault only when it is finished and approved.</p>
       </div>
+      <dl class="vault__points"><div><dt>Picture</dt><dd>Source and studio master in sync, with a divider you drag across the frame.</dd></div><div><dt>Sound</dt><dd>One switch between the raw microphone and the master at −14 LUFS.</dd></div><div><dt>Credit</dt><dd>Where the footage came from, shown beside the player.</dd></div></dl>
     </div>
     <!-- stamp:vault:end -->
   </div>
 </section>
 
-<!-- 3. Two verticals -->
-<section class="section" id="work" aria-labelledby="work-title">
+<!-- 3. Process -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="process__head" data-reveal>
+      <h2 class="title" id="process-title">How the work is made.</h2>
+      <p class="body">No presets and no auto-edit app. Each video goes through the same production line, shown here on one frame of the studio demo.</p>
+    </div>
+
+    <div class="process" data-reveal>
+      <ol class="pipeline">
+        <li>
+          <picture><source type="image/avif" srcset="media/process-source-270.avif 270w, media/process-source-540.avif 540w" sizes="(min-width: 1000px) 222px, 31vw"><source type="image/webp" srcset="media/process-source-270.webp 270w, media/process-source-540.webp 540w" sizes="(min-width: 1000px) 222px, 31vw"><img src="media/process-source-270.jpg" width="540" height="960" loading="lazy" decoding="async" alt="The raw frame: the speaker at a microphone against a black backdrop."></picture>
+          <p class="pipeline__name">Source</p><p class="pipeline__note">Your raw file, untouched.</p>
+        </li>
+        <li>
+          <picture><source type="image/avif" srcset="media/process-matte-270.avif 270w, media/process-matte-400.avif 400w" sizes="(min-width: 1000px) 222px, 31vw"><source type="image/webp" srcset="media/process-matte-270.webp 270w, media/process-matte-400.webp 400w" sizes="(min-width: 1000px) 222px, 31vw"><img src="media/process-matte-270.jpg" width="400" height="711" loading="lazy" decoding="async" alt="The same frame as a silhouette on black: the subject matte."></picture>
+          <p class="pipeline__name">Matte</p><p class="pipeline__note">The subject is separated from the room.</p>
+        </li>
+        <li>
+          <picture><source type="image/avif" srcset="media/process-master-270.avif 270w, media/process-master-540.avif 540w" sizes="(min-width: 1000px) 222px, 31vw"><source type="image/webp" srcset="media/process-master-270.webp 270w, media/process-master-540.webp 540w" sizes="(min-width: 1000px) 222px, 31vw"><img src="media/process-master-270.jpg" width="540" height="960" loading="lazy" decoding="async" alt="The same frame finished: the speaker on a studio set, with captions in the studio's type."></picture>
+          <p class="pipeline__name">Master</p><p class="pipeline__note">Motion, type and sound, finished.</p>
+        </li>
+      </ol>
+
+      <dl class="facts">
+        <div><dt>Direction</dt><dd>Douglas Rychard handles the creative direction and the final review of every delivery.</dd></div>
+        <div><dt>Motion</dt><dd>Graphics and captions are drawn for each video in your brand colours and type.</dd></div>
+        <div><dt>Set</dt><dd>A 3D scene built in Blender, where the brief calls for one.</dd></div>
+        <div><dt>Sound</dt><dd>Audio is mastered to <span class="num">&minus;14</span>&nbsp;LUFS.</dd></div>
+        <div><dt>Delivery</dt><dd>A vertical master file for each video, ready to upload.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Two verticals -->
+<section class="section section--raised" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <h2 class="title title--wide" id="work-title" data-reveal>Two kinds of video. One standard of finish.</h2>
     <div class="tracks">
       <article class="track" data-reveal>
         <p class="track__for">For founders and public figures</p>
         <h3 class="track__name">Executive Authority</h3>
-        <p class="body">You on camera, speaking to the people who decide. The direction keeps attention on you: a sober frame, a set with depth, captions that follow the voice and sound mastered for phones.</p>
+        <p class="body">You on camera, speaking to the people who decide. The direction keeps attention on you: a restrained frame, a set with depth, captions that follow the voice and sound mastered for phones.</p>
         <dl class="spec">
           <div><dt>Formats</dt><dd>Reels, Shorts and LinkedIn video</dd></div>
           <div><dt>You send</dt><dd>Talking-head or podcast footage you already record</dd></div>
@@ -139,7 +165,7 @@
       <article class="track" data-reveal>
         <p class="track__for">For products and companies</p>
         <h3 class="track__name">Direct-Response Ads</h3>
-        <p class="body">One product, one promise, one action. Each ad creative is cut around its opening seconds and ships with two hook variations of the same creative, so you test instead of guessing.</p>
+        <p class="body">One product, one promise, one action. Each ad creative is cut around its opening seconds and ships with two hook variations, so you test instead of guessing.</p>
         <dl class="spec">
           <div><dt>Formats</dt><dd>Vertical ad creatives for paid social</dd></div>
           <div><dt>You send</dt><dd>Product, customer or founder footage</dd></div>
@@ -150,8 +176,8 @@
   </div>
 </section>
 
-<!-- 4. Who we take on -->
-<section class="section section--raised" id="fit" aria-labelledby="fit-title">
+<!-- 5. Who we take on -->
+<section class="section" id="fit" aria-labelledby="fit-title">
   <div class="wrap fit">
     <div class="fit__copy" data-reveal>
       <h2 class="title" id="fit-title">Who we take on.</h2>
@@ -172,8 +198,8 @@
   </div>
 </section>
 
-<!-- 5. Offer: Executive Pilot -->
-<section class="section" id="pilot" aria-labelledby="pilot-title">
+<!-- 6. Offer: Executive Pilot -->
+<section class="section section--raised" id="pilot" aria-labelledby="pilot-title">
   <div class="wrap offer">
     <div class="offer__copy" data-reveal>
       <h2 class="title" id="pilot-title">48h Executive Pilot</h2>
@@ -205,29 +231,39 @@
         </div>
       </div>
       <p class="price"><span class="price__value" data-price-rich="pilot.price"><span class="price__cur">£</span>690</span><span class="price__unit">one-off, 4&nbsp;Reels</span></p>
-      <p class="pricebox__compare" data-compare-line="pilot">4 single edits would come to <span class="num" data-price="pilot.singles_total">£760</span>. The Pilot is <span class="num" data-price="pilot.price">£690</span>, which is <strong class="num" data-price="pilot.saving">£70</strong> less.</p>
+      <p class="pricebox__compare">Upgrade to Core 8 within 7 calendar days of Pilot delivery and the <span class="num" data-price="pilot.price">£690</span> is credited in full.</p>
       <a class="btn btn--primary btn--block" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start 48h Executive Pilot</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="pricebox__fine">Invoiced in your currency. Payment by bank transfer.</p>
     </aside>
   </div>
 </section>
 
-<!-- 6. Core 8 -->
-<section class="section section--raised" id="core" aria-labelledby="core-title">
+<!-- 7. Core 8 -->
+<section class="section" id="core" aria-labelledby="core-title">
   <div class="wrap core">
     <div class="core__head" data-reveal>
       <h2 class="title" id="core-title">Core 8</h2>
       <p class="body">Eight directed videos a month on one fixed monthly price. Choose the level of direction. The price is set against what the same eight videos cost as single edits.</p>
-      <dl class="levels">
-        <!-- stamp:levelrows:start -->
-        <div><dt>Brand graphics</dt><dd class="num" data-price="core.l4.monthly">£960</dd></div>
-        <div><dt>Depth and matte</dt><dd class="num" data-price="core.l5.monthly">£1<i class="sep">,</i>220</dd></div>
-        <div><dt>Bespoke motion</dt><dd class="num" data-price="core.l6.monthly">£1<i class="sep">,</i>500</dd></div>
-        <!-- stamp:levelrows:end -->
-      </dl>
+      <div class="levels">
+        <div class="levels__list" role="radiogroup" aria-label="Level of direction" data-level-switch>
+          <!-- stamp:levelrows:start -->
+          <button type="button" class="levels__opt" role="radio" aria-checked="false" tabindex="-1" data-level="4"><span class="levels__name">Brand graphics</span><span class="num" data-price="core.l4.monthly">£960</span></button>
+          <button type="button" class="levels__opt" role="radio" aria-checked="true" data-level="5"><span class="levels__name">Depth and matte</span><span class="num" data-price="core.l5.monthly">£1<i class="sep">,</i>220</span></button>
+          <button type="button" class="levels__opt" role="radio" aria-checked="false" tabindex="-1" data-level="6"><span class="levels__name">Bespoke motion</span><span class="num" data-price="core.l6.monthly">£1<i class="sep">,</i>500</span></button>
+          <!-- stamp:levelrows:end -->
+        </div>
+        <p class="levels__unit">a month, 8&nbsp;videos</p>
+      </div>
     </div>
     <div class="core__panel" data-reveal>
       <div class="core__controls">
+        <p class="pricebox__name"><span class="core__pick">Level of direction</span><span class="core__picked" data-price-text="core.level_name">Depth and matte</span></p>
+        <div class="seg" role="radiogroup" aria-label="Currency" data-currency-switch>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <button type="button" class="seg__opt" role="radio" aria-checked="true" data-currency="GBP">GBP</button>
+          <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-currency="EUR">EUR</button>
+          <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-currency="USD">USD</button>
+        </div>
         <div class="seg seg--wide" role="radiogroup" aria-label="Level of direction" data-level-switch>
           <span class="seg__thumb" aria-hidden="true"></span>
           <!-- stamp:levels:start -->
@@ -235,12 +271,6 @@
           <button type="button" class="seg__opt" role="radio" aria-checked="true" data-level="5" aria-label="Depth and matte">Depth<span class="seg__more"> and matte</span></button>
           <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-level="6" aria-label="Bespoke motion">Bespoke<span class="seg__more"> motion</span></button>
           <!-- stamp:levels:end -->
-        </div>
-        <div class="seg" role="radiogroup" aria-label="Currency" data-currency-switch>
-          <span class="seg__thumb" aria-hidden="true"></span>
-          <button type="button" class="seg__opt" role="radio" aria-checked="true" data-currency="GBP">GBP</button>
-          <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-currency="EUR">EUR</button>
-          <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-currency="USD">USD</button>
         </div>
       </div>
       <p class="core__includes" data-price-text="core.includes" aria-live="polite">Everything in Brand graphics, plus subject matte, depth separation and a second review before delivery.</p>
@@ -257,42 +287,6 @@
         <a class="btn btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Ask about Core 8</span></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 7. Process -->
-<section class="section" id="process" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="process__head" data-reveal>
-      <h2 class="title" id="process-title">How the work is made.</h2>
-      <p class="body">No presets and no auto-edit app. Each video goes through the same production line, shown here on frames from the studio demo.</p>
-    </div>
-
-    <ol class="pipeline" data-reveal>
-      <li>
-        <picture><source type="image/avif" srcset="media/process-source-270.avif 270w, media/process-source-540.avif 540w" sizes="(min-width: 800px) 200px, 40vw"><source type="image/webp" srcset="media/process-source-270.webp 270w, media/process-source-540.webp 540w" sizes="(min-width: 800px) 200px, 40vw"><img src="media/process-source-270.jpg" width="540" height="960" loading="lazy" decoding="async" alt="The raw frame against a black backdrop."></picture>
-        <p class="pipeline__name">Source</p><p class="pipeline__note">Your raw file, untouched.</p>
-      </li>
-      <li>
-        <picture><source type="image/avif" srcset="media/process-matte-270.avif 270w, media/process-matte-400.avif 400w" sizes="(min-width: 800px) 200px, 40vw"><source type="image/webp" srcset="media/process-matte-270.webp 270w, media/process-matte-400.webp 400w" sizes="(min-width: 800px) 200px, 40vw"><img src="media/process-matte-270.jpg" width="400" height="711" loading="lazy" decoding="async" alt="A white silhouette of the speaker on black: the subject matte."></picture>
-        <p class="pipeline__name">Matte</p><p class="pipeline__note">The subject is separated from the room.</p>
-      </li>
-      <li>
-        <picture><source type="image/avif" srcset="media/process-set-270.avif 270w, media/process-set-540.avif 540w" sizes="(min-width: 800px) 200px, 40vw"><source type="image/webp" srcset="media/process-set-270.webp 270w, media/process-set-540.webp 540w" sizes="(min-width: 800px) 200px, 40vw"><img src="media/process-set-270.jpg" width="540" height="960" loading="lazy" decoding="async" alt="An empty 3D studio set with warm slatted walls, a lamp and soft out-of-focus light."></picture>
-        <p class="pipeline__name">Set</p><p class="pipeline__note">A 3D scene built in Blender.</p>
-      </li>
-      <li>
-        <picture><source type="image/avif" srcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w" sizes="(min-width: 800px) 200px, 40vw"><source type="image/webp" srcset="media/hero-still-480.webp 480w, media/hero-still-720.webp 720w" sizes="(min-width: 800px) 200px, 40vw"><img src="media/hero-still-480.jpg" width="480" height="853" loading="lazy" decoding="async" alt="A finished frame: the speaker composited into the set with the caption in the studio's type."></picture>
-        <p class="pipeline__name">Master</p><p class="pipeline__note">Motion, type and sound, finished.</p>
-      </li>
-    </ol>
-
-    <dl class="facts" data-reveal>
-      <div><dt>Direction</dt><dd>Douglas Rychard handles the creative direction and the final review of every delivery.</dd></div>
-      <div><dt>Motion</dt><dd>Graphics and captions are drawn for each video in your brand colours and type.</dd></div>
-      <div><dt>Sound</dt><dd>Audio is mastered to <span class="num">&minus;14</span>&nbsp;LUFS.</dd></div>
-      <div><dt>Delivery</dt><dd>A vertical master file for each video, ready to upload.</dd></div>
-    </dl>
   </div>
 </section>
 
