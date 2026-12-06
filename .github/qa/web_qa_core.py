@@ -271,6 +271,10 @@ async def run_qa(url: str | None, site_dir: str | None, pages: list, lighthouse:
                     await sl.focus()
                     await page.keyboard.press("ArrowRight")
                     files[f"{tag}_slider_foco.jpg"] = _jpg(await page.locator("[data-compare]").first.screenshot(type="png"), max_w=720)
+                capl = page.locator("[data-hero-caption]").first
+                if await capl.count():          # recorte sem perda da legenda do heroi (o JPG da dobra engana em texto pequeno)
+                    await capl.scroll_into_view_if_needed()
+                    files[f"{tag}_hero_caption.png"] = await capl.screenshot(type="png")
                 cur = {}
                 for c in ("GBP", "EUR", "USD"):
                     b = page.locator(f"[data-currency='{c}']").first
