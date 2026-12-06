@@ -297,9 +297,10 @@ async def run_qa(url: str | None, site_dir: str | None, pages: list, lighthouse:
                         foco.append(info)
                 inter["tab"] = {"n": len(foco), "sem_foco_visivel": [f["el"] for f in foco if not f["visivel"]], "ordem": [f["el"] for f in foco][:40]}
                 # exemplo do anel de foco: de volta ao topo, o foco entra pelo teclado no segundo botao do hero
-                await page.evaluate("() => { scrollTo(0, 0); const a = document.querySelector('.hero__actions a, .prose a.btn, main a'); a && a.focus(); }")
+                await page.evaluate("() => { scrollTo({ top: 0, behavior: 'instant' }); const a = document.querySelector('.hero__actions a, .prose a.btn, main a'); a && a.focus({ preventScroll: true }); }")
                 await page.keyboard.press("Tab")
-                await page.wait_for_timeout(150)
+                await page.evaluate("() => scrollTo({ top: 0, behavior: 'instant' })")
+                await page.wait_for_timeout(400)
                 files[f"{tag}_foco_exemplo.jpg"] = _jpg(await page.screenshot(type="png"), max_w=1280)
             except Exception as e:  # noqa: BLE001
                 inter["erro"] = str(e)[:400]

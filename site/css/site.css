@@ -464,7 +464,8 @@ strong { font-weight: 500; }
 .core__label { font-size: 0.8125rem; color: var(--ink-3); }
 .core__controls .seg--wide { display: flex; }
 .core__controls .seg--wide .seg__opt { flex: 1 1 0; padding: 4px 8px; text-align: center; }
-.core__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.core__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 559px) { .core__top .seg__opt { padding: 0 10px; } }      /* the name and the currency stay on one line on a phone */
 .core__name { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
 .core__includes { font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-width: 56ch; min-height: 3em; text-wrap: pretty; }
 .core__figures { display: grid; gap: 28px; padding-top: 28px; box-shadow: inset 0 1px 0 var(--hair); }
