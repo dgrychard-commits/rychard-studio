@@ -156,7 +156,7 @@ strong { font-weight: 500; }
 .hero { position: relative; overflow: clip; padding-top: calc(var(--header-h) + clamp(32px, 6vw, 76px)); padding-bottom: clamp(40px, 5vw, 72px); }
 .hero__grid { display: grid; gap: clamp(44px, 6vw, 56px); }
 .hero__copy { position: relative; z-index: 1; display: grid; gap: 0; justify-items: start; }
-.hero__copy .lede { margin-top: clamp(20px, 2.4vw, 28px); }
+.hero__copy .lede { margin-top: clamp(20px, 2.4vw, 28px); max-width: 46ch; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(28px, 3vw, 36px); }
 .hero__note { margin-top: 20px; font-size: 0.875rem; color: var(--ink-3); }
 .hero__note .num { color: var(--ink); }
@@ -170,7 +170,7 @@ strong { font-weight: 500; }
 /* The photon ring is a lit disc with the void laid over it a fraction off centre, so the line runs from about 1 px on the far side to about 3 px on
    the near side. A conic mask does the same to its brightness: full on the approaching side, a quarter on the receding one. */
 .lens__ring { inset: calc(50% - var(--ring) * 50% / 290); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(var(--warm-core), 0.96) 0, rgba(var(--warm-core), 0.96) 98.9%, rgba(var(--warm), 0.4) 99.5%, transparent 100%);
+  background: rgba(var(--warm-core), 0.96);
   -webkit-mask: conic-gradient(from var(--ring-from), #000 0deg, #000 30deg, rgba(0, 0, 0, 0.25) 150deg, rgba(0, 0, 0, 0.25) 210deg, rgba(0, 0, 0, 0.7) 320deg, #000 360deg);
   mask: conic-gradient(from var(--ring-from), #000 0deg, #000 30deg, rgba(0, 0, 0, 0.25) 150deg, rgba(0, 0, 0, 0.25) 210deg, rgba(0, 0, 0, 0.7) 320deg, #000 360deg); }
 .lens__void { inset: calc(50% - var(--ring) * 50% / 290 + 0.21%); border-radius: 50%; transform: translate(0.14%, -0.14%);
@@ -462,7 +462,7 @@ strong { font-weight: 500; }
 .pipeline img { width: 100%; height: 100%; object-fit: cover; }
 /* the matte is a working view, not a picture: it is cropped past its ragged bottom edge and held under the brightness of the type */
 .pipeline li:nth-child(2) img { transform: scale(1.09); transform-origin: 50% 0; opacity: 0.86; }
-.pipeline li:nth-child(3) img { transform: scale(1.62); transform-origin: 74% 0; filter: blur(1.5px); }
+.pipeline li:nth-child(3) img { transform: scale(1.5); transform-origin: 74% 0; filter: blur(0.8px); }
 .pipeline__name { margin-top: 14px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .pipeline__note { margin-top: 2px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-3); text-wrap: balance; }
 @media (min-width: 800px) {
