@@ -146,11 +146,11 @@ JS_VITALS = r"""
 
 async def _settle(page, ms: int = 900):
     try:
-        await page.wait_for_load_state("networkidle", timeout=15000)
+        await page.wait_for_load_state("networkidle", timeout=12000)
     except Exception:
         pass
     try:
-        await page.evaluate("document.fonts.ready")
+        await asyncio.wait_for(page.evaluate("document.fonts.ready.then(() => 1)"), 8)
     except Exception:
         pass
     await page.wait_for_timeout(ms)
@@ -182,8 +182,8 @@ async def measure_ref(url: str) -> dict:
             try:
                 await page.goto(url, wait_until="domcontentloaded", timeout=45000)
                 await _settle(page, 1500)
-                out[nome] = await page.evaluate(JS_MEASURE)
-                out[f"{nome}_fold.jpg"] = _jpg(await page.screenshot(type="png"), max_w=900 if w > 500 else 520, q=62)
+                out[nome] = await asyncio.wait_for(page.evaluate(JS_MEASURE), 20)
+                out[f"{nome}_fold.jpg"] = _jpg(await page.screenshot(type="png", timeout=20000, animations="disabled"), max_w=900 if w > 500 else 520, q=62)
             except Exception as e:  # noqa: BLE001
                 out[nome] = {"erro": str(e)[:300]}
             await ctx.close()
@@ -403,11 +403,11 @@ def main(argv=None) -> int:
         _write(files, Path(a.out))
     elif a.cmd == "refs":
         async def todos():
-            sem = asyncio.Semaphore(3)
+            sem = asyncio.Semaphore(4)
             async def um(u):
                 async with sem:
                     try:
-                        return await measure_ref(u)
+                        return await asyncio.wait_for(measure_ref(u), 150)
                     except Exception as e:  # noqa: BLE001
                         return e
             return await asyncio.gather(*[um(u) for u in ([u for u in a.urls.split(",") if u] or REFS)])
