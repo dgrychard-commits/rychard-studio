@@ -16,9 +16,9 @@
       "title": "Forensic Wipe",
       "summary": "A podcast take rebuilt as a studio film: set, light, captions and a mastered voice.",
       "status_label": "In production",
-      "before_video": "media/vault/reel05-c8d2c37dd0-before.mp4",
-      "after_video": "media/vault/reel05-c8d2c37dd0-after.mp4",
-      "poster": "media/vault/reel05-c8d2c37dd0-poster",
+      "before_video": "media/vault/reel05-d27f312d76-before.mp4",
+      "after_video": "media/vault/reel05-d27f312d76-after.mp4",
+      "poster": "media/vault/reel05-d27f312d76-poster",
       "poster_widths": [
         480,
         720
@@ -30,8 +30,8 @@
       "credit": "Studio demo. Footage: Mind Pump Show, CC BY.",
       "published": true,
       "order": 1,
-      "bytes": 5109666,
-      "source_sha256": "c8d2c37dd064d03907f4b207e5401c0c2a7735c0f58d366e8322790430c86faf",
+      "bytes": 7533268,
+      "source_sha256": "d27f312d760426e526e1ed891408515d1ff71b349f0c6bcfd871151363425e2d",
       "added_on": "2026-12-06",
       "gate": {
         "mecanico": null,
