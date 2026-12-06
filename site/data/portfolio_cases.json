@@ -46,16 +46,28 @@
    "summary": "The grade, the set and the master, shown from inside the suite.",
    "status_label": "In production",
    "before_video": "",
-   "after_video": "",
-   "poster": "",
-   "poster_widths": [],
-   "duration_s": 0,
+   "after_video": "media/vault/reel06-59c4b04c68-after.mp4",
+   "poster": "media/vault/reel06-59c4b04c68-poster",
+   "poster_widths": [
+    480,
+    720
+   ],
+   "duration_s": 23.99,
    "raw_audio_label": "Raw mic",
    "studio_audio_label": "Studio −14 LUFS",
-   "third_party_source": false,
-   "credit": "",
+   "third_party_source": true,
+   "credit": "Studio demo. Footage: Mind Pump Show, CC BY.",
    "published": true,
-   "order": 2
+   "order": 2,
+   "bytes": 6247535,
+   "source_sha256": "59c4b04c68a4d5817a918183a2b3b7d85033fffdb55377ce2e7cf0b24e1544f1",
+   "added_on": "2026-12-06",
+   "gate": {
+    "mecanico": null,
+    "revisao": null,
+    "nota_geral": 7.7,
+    "forcado": true
+   }
   },
   {
    "id": "reel07",
