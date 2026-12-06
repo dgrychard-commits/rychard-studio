@@ -1,5 +1,5 @@
 {
-  "_how_it_works": "Douglas edits this file. Empty fields hide their section on the site; nothing is shown as a placeholder. email_planned is never shown: when the domain is registered, copy it into email and it appears by itself. After editing, run publish.py.",
+  "_how_it_works": "Douglas edits this file. Empty fields hide their section on the site; nothing is shown as a placeholder. email_planned is never shown: when the domain is registered, copy it into email and it appears by itself. After editing, run publish.py. portrait is the base path of the owner portrait (media/director-320|640 .avif|.webp|.jpg); empty hides the whole Who directs block.",
   "name": "Rychard Studio",
   "tagline": "Executive Video Direction",
   "signature": "dg.rychard",
@@ -11,6 +11,11 @@
   "github_pages_url": "https://dgrychard-commits.github.io/rychard-studio/",
   "instagram_url": "https://www.instagram.com/dg.rychard/",
   "linkedin_url": "",
+  "portrait": "media/director",
+  "portrait_widths": [
+    320,
+    640
+  ],
   "booking_url": "",
   "legal_entity": "",
   "operation": "London business hours (GMT)",

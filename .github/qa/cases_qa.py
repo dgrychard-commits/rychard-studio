@@ -184,6 +184,12 @@ async def run_viewport(br, base: str, tag: str, w: int, h: int, dsf: int, out: P
     rep.check(f"{tag} cards 02 and 03: label, title, line, no video", len(pend) == 2 and all(p["video"] == 0 and p["tag"] == "In production" and p["title"] and p["line"] for p in pend), pend)
     await shoot(page, out / f"{tag}_gallery.jpg", "#cases")
     await shoot(page, out / f"{tag}_fit.jpg", "#fit")
+    dr = await page.evaluate("""() => { const s = document.querySelector('#director'); const i = s && s.querySelector('img'); const r = i && i.getBoundingClientRect();
+      return { shown: !!s && !s.hidden && s.getBoundingClientRect().height > 100, alt: i && i.alt, w: r && Math.round(r.width), loaded: !!i && i.complete && i.naturalWidth > 0,
+        order: [...document.querySelectorAll('main > section')].map(x => x.id).join('>'), inHero: !!document.querySelector('#top img[alt*="Douglas"]') }; }""")
+    rep.check(f"{tag} Who directs block: photo, alt, after fit and before pilot, not in the hero",
+              dr["shown"] and dr["alt"] == "Douglas Rychard, director" and dr["loaded"] and not dr["inHero"] and dr["order"].index("fit") < dr["order"].index("director") < dr["order"].index("pilot"), dr)
+    await shoot(page, out / f"{tag}_director.jpg", "#director")
 
     # --- comparator
     await page.evaluate("document.querySelector('#compare').scrollIntoView({block:'center'})")
