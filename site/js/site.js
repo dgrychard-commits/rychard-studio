@@ -217,12 +217,14 @@
     if (ig) { if (s.instagram_url) ig.href = s.instagram_url; else ig.hidden = true; }
     var li = $("[data-linkedin]");
     if (li && s.linkedin_url) { li.href = s.linkedin_url; li.hidden = false; }
+    var op = $("[data-block=\"operation\"]");
+    if (op && s.operation) { var ope = $("[data-operation]", op); if (ope) ope.textContent = s.operation; op.hidden = false; } else if (op) op.hidden = true;
     var legal = $("[data-legal]");
     if (legal && s.legal_entity) legal.textContent = " (" + s.legal_entity + ")";
 
     var av = $('[data-block="availability"]');
     if (av && s.availability && s.availability.text) {
-      av.textContent = s.availability.text + (s.availability.updated_on ? " Updated " + s.availability.updated_on + "." : "");
+      av.textContent = s.availability.text.replace(/\.$/, "") + (s.availability.updated_on ? ". Updated " + s.availability.updated_on + "." : ".");
       av.hidden = false;
     }
     var clients = (s.clients || []).filter(Boolean);
@@ -298,7 +300,7 @@
   }).catch(function () { /* still stays */ });
 
   /* ------------------------------------------------------------------ before / after slider */
-  $$("[data-compare]").forEach(function (cmp) {
+  function initCompare(cmp) {
     var src = $("[data-compare-source]", cmp);
     var handle = $("[data-compare-handle]", cmp);
     var legend = cmp.parentElement ? $$("[data-side]", cmp.parentElement) : [];
@@ -385,7 +387,9 @@
       }, { threshold: 0.55 });
       hintIO.observe(cmp);
     }
-  });
+  }
+  $$("[data-compare]").forEach(initCompare);
+  window.RS = { initCompare: initCompare };
 
   /* ------------------------------------------------------------------ small things */
   $$("[data-year]").forEach(function (e) { e.textContent = String(new Date().getFullYear()); });

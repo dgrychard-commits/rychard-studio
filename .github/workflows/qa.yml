@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "qa = screenshots and audits, gate = gate stills and player proof plus qa, refs = measure reference sites, render = HTML to PNG/JPG"
+        description: "qa = screenshots and audits, gate = comparator and gallery proof (real Chrome, real media) plus qa, refs = measure reference sites, render = HTML to PNG/JPG"
         type: choice
         options: [qa, gate, refs, render]
         default: qa
@@ -34,9 +34,9 @@ jobs:
       - name: Install Lighthouse
         if: inputs.mode == 'qa' || inputs.mode == 'gate'
         run: npm install -g lighthouse@12.2.1
-      - name: Install ffmpeg (synthetic test clips, QA machine only)
+      - name: Install Google Chrome (H.264 and AAC, which the bundled Chromium lacks)
         if: inputs.mode == 'gate'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: playwright install --with-deps chrome
       - name: Run
         env:
           MODE: ${{ inputs.mode }}
@@ -52,7 +52,7 @@ jobs:
             python .github/qa/web_qa_core.py render --site /tmp/site --spec .github/qa/render_spec.json --out _qa_out
           elif [ "$MODE" = "gate" ]; then
             GATE=0
-            python .github/qa/gate_qa.py --site site --out _qa_out/gate || GATE=1
+            python .github/qa/cases_qa.py --site site --out _qa_out/cases || GATE=1
             python .github/qa/web_qa_core.py qa --site site --pages "$PAGES" --out _qa_out
             exit $GATE
           elif [ -n "$URL" ]; then

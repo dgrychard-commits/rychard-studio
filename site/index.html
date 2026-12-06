@@ -43,6 +43,10 @@
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-drag" viewBox="0 0 16 16"><path d="M6 4.5 2.5 8 6 11.5M10 4.5 13.5 8 10 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 16 16"><path d="M2.5 6.25h2.4L8.2 3.5v9L4.9 9.75H2.5z" fill="currentColor"/><path d="M10.6 5.6a3.6 3.6 0 0 1 0 4.8M12.4 3.9a6 6 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 16 16"><path d="M2.5 6.25h2.4L8.2 3.5v9L4.9 9.75H2.5z" fill="currentColor"/><path d="m10.8 6.2 3 3.6m0-3.6-3 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.4v9.2a.5.5 0 0 0 .76.43l7.4-4.6a.5.5 0 0 0 0-.86l-7.4-4.6A.5.5 0 0 0 5 3.4Z" fill="currentColor"/></symbol>
 </svg>
 
@@ -54,11 +58,12 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#compare">Before and after</a>
+      <a href="#cases" data-nav-cases>Cases</a>
       <a href="#pilot">Pilot</a>
       <a href="#core">Core 8</a>
       <a href="#process">Process</a>
     </nav>
-    <a class="btn btn--small btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start a Pilot</span></a>
+    <a class="btn btn--small btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request <span class="xs-hide">Studio </span>Allocation</span></a>
   </div>
 </header>
 
@@ -71,19 +76,19 @@
       <h1 class="display">Your video is judged before your offer is.</h1>
       <p class="lede">Rychard Studio directs short-form video for founders and companies in the UK, Europe and the US. Send the footage you already record. It comes back framed, set, captioned and mastered.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start a Pilot</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="textlink hero__more" href="#compare">See one take, before and after</a>
+        <a class="btn btn--primary" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request Studio Allocation</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start 48h Executive Pilot &middot; <span class="num" data-price="pilot.price">£690</span></span></a>
       </div>
-      <p class="hero__note">Executive Pilot: 4 Reels for <span class="num" data-price="pilot.price">£690</span>. <a href="#pilot">What the 48 hours cover</a></p>
+      <p class="hero__note">Founding intake: five allocations in total.</p>
     </div>
 
     <figure class="hero__stage">
       <div class="frame" data-hero data-state="final_grade">
         <!-- stamp:hero:start -->
         <picture>
-          <source type="image/avif" srcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" sizes="(min-width: 1000px) 372px, (min-width: 600px) 340px, 74vw">
-          <source type="image/webp" srcset="media/hero-still-480.webp 480w, media/hero-still-720.webp 720w, media/hero-still-1080.webp 1080w" sizes="(min-width: 1000px) 372px, (min-width: 600px) 340px, 74vw">
-          <img class="frame__media" src="media/hero-still-720.jpg" srcset="media/hero-still-480.jpg 480w, media/hero-still-720.jpg 720w, media/hero-still-1080.jpg 1080w" sizes="(min-width: 1000px) 372px, (min-width: 600px) 340px, 74vw" width="1080" height="1920" alt="Still from a directed vertical video: a bearded man in a grey shirt speaks beside a studio microphone against a dark set, with the word concierge set in large type across the frame." fetchpriority="high" decoding="async">
+          <source type="image/avif" srcset="media/hero-still-480.avif 480w, media/hero-still-720.avif 720w, media/hero-still-1080.avif 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw">
+          <source type="image/webp" srcset="media/hero-still-480.webp 480w, media/hero-still-720.webp 720w, media/hero-still-1080.webp 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw">
+          <img class="frame__media" src="media/hero-still-720.jpg" srcset="media/hero-still-480.jpg 480w, media/hero-still-720.jpg 720w, media/hero-still-1080.jpg 1080w" sizes="(min-width: 900px) 344px, (min-width: 600px) 340px, 74vw" width="1080" height="1920" alt="Still from a directed vertical video: a bearded man in a grey shirt speaks beside a studio microphone against a dark set, with the word concierge set in large type across the frame." fetchpriority="high" decoding="async">
         </picture>
         <!-- stamp:hero:end -->
         <p class="frame__status" data-hero-status data-on-media><span class="pulse" aria-hidden="true"></span><span data-hero-status-label>Showreel in final grade</span></p>
@@ -93,12 +98,12 @@
   </div>
 </section>
 
-<!-- 2. Before and after -->
+<!-- 2. Before and after: two videos, one take, played in step. Stills are the poster and the no-JS state. -->
 <section class="section" id="compare" aria-labelledby="compare-title">
   <div class="wrap compare-grid">
     <div class="compare-copy" data-reveal>
       <h2 class="title" id="compare-title">Same take. Raw, then directed.</h2>
-      <p class="body">Both sides are one frame of one sentence, registered to the pixel. Nothing was re-shot. Drag the handle, or focus it and use the arrow keys.</p>
+      <p class="body">Press play. Drag the line. Then switch the sound from the raw mic to the studio master.</p>
       <dl class="spec">
         <div><dt>Set</dt><dd>A 3D scene built in Blender replaces the black backdrop.</dd></div>
         <div><dt>Subject</dt><dd>A clean matte keeps the speaker sharp against the new depth.</dd></div>
@@ -106,14 +111,16 @@
       </dl>
     </div>
 
-    <figure class="compare-figure" data-reveal>
+    <figure class="compare-figure" data-reveal data-compare-case="reel05">
       <div class="compare" data-compare>
-        <picture>
-          <source type="image/avif" srcset="media/compare-studio-540.avif 540w, media/compare-studio-810.avif 810w, media/compare-studio-1080.avif 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
-          <source type="image/webp" srcset="media/compare-studio-540.webp 540w, media/compare-studio-810.webp 810w, media/compare-studio-1080.webp 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
-          <img class="compare__img" src="media/compare-studio-810.jpg" width="1080" height="1920" loading="lazy" decoding="async" draggable="false" alt="Studio direction: the same speaker against a built set with warm depth, a small inset of the source footage and a two-line caption.">
-        </picture>
-        <div class="compare__source" data-compare-source>
+        <div class="compare__layer compare__studio" data-compare-studio>
+          <picture>
+            <source type="image/avif" srcset="media/compare-studio-540.avif 540w, media/compare-studio-810.avif 810w, media/compare-studio-1080.avif 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
+            <source type="image/webp" srcset="media/compare-studio-540.webp 540w, media/compare-studio-810.webp 810w, media/compare-studio-1080.webp 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
+            <img class="compare__img" src="media/compare-studio-810.jpg" width="1080" height="1920" loading="lazy" decoding="async" draggable="false" alt="Studio direction: the same speaker against a built set with warm depth, a small inset of the source footage and a two-line caption.">
+          </picture>
+        </div>
+        <div class="compare__layer compare__source" data-compare-source>
           <picture>
             <source type="image/avif" srcset="media/compare-source-540.avif 540w, media/compare-source-810.avif 810w, media/compare-source-1080.avif 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
             <source type="image/webp" srcset="media/compare-source-540.webp 540w, media/compare-source-810.webp 810w, media/compare-source-1080.webp 1080w" sizes="(min-width: 1000px) 420px, (min-width: 600px) 400px, 88vw">
@@ -124,12 +131,63 @@
           <span class="compare__grip"><svg width="16" height="16" aria-hidden="true"><use href="#i-drag"/></svg></span>
         </div>
       </div>
+      <div class="player" data-player hidden>
+        <button type="button" class="player__play" data-play aria-label="Pause"><svg width="16" height="16" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <button type="button" class="player__sound" data-sound aria-label="Sound off. Turn on the raw mic."><svg width="16" height="16" aria-hidden="true"><use href="#i-mute"/></svg><span class="player__text"><span class="player__now" data-sound-now>Sound off</span><span class="player__next" data-sound-next>Tap to listen</span></span></button>
+      </div>
       <figcaption class="compare__legend">
         <span class="tag" data-side="source">Source footage</span>
         <span class="tag tag--on" data-side="studio">Studio direction</span>
       </figcaption>
-      <p class="credit">Studio demo. Footage: Mind Pump Show, CC BY.</p>
+      <p class="credit" data-case-credit="reel05">Studio demo. Footage: Mind Pump Show, CC BY.</p>
+      <p class="sr-only" role="status" aria-live="polite" data-player-status></p>
     </figure>
+  </div>
+</section>
+
+<!-- 2b. Cases: stamped from data/portfolio_cases.json, always on the page -->
+<section class="section section--cases" id="cases" aria-labelledby="cases-title">
+  <div class="wrap">
+    <h2 class="title title--cases" id="cases-title" data-reveal>Three films, one rule: your footage, directed.</h2>
+<!-- stamp:cases:start -->
+  <ol class="cases" data-cases>
+    <li class="case" data-reveal data-case="reel05" data-has-video data-before="media/vault/reel05-c8d2c37dd0-before.mp4" data-after="media/vault/reel05-c8d2c37dd0-after.mp4" data-poster="media/vault/reel05-c8d2c37dd0-poster" data-raw-label="Raw mic" data-studio-label="Studio −14 LUFS">
+      <div class="case__stage" data-case-stage><picture><source type="image/avif" srcset="media/vault/reel05-c8d2c37dd0-poster-480.avif 480w, media/vault/reel05-c8d2c37dd0-poster-720.avif 720w" sizes="(min-width: 900px) 360px, (min-width: 600px) 340px, 88vw"><source type="image/webp" srcset="media/vault/reel05-c8d2c37dd0-poster-480.webp 480w, media/vault/reel05-c8d2c37dd0-poster-720.webp 720w" sizes="(min-width: 900px) 360px, (min-width: 600px) 340px, 88vw"><img class="case__img" src="media/vault/reel05-c8d2c37dd0-poster-720.jpg" srcset="media/vault/reel05-c8d2c37dd0-poster-480.jpg 480w, media/vault/reel05-c8d2c37dd0-poster-720.jpg 720w" sizes="(min-width: 900px) 360px, (min-width: 600px) 340px, 88vw" width="720" height="1280" loading="lazy" decoding="async" alt="Poster frame of Forensic Wipe: the studio master, with a before and after player."></picture><button type="button" class="case__play" data-case-play aria-label="Play before and after: Forensic Wipe"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg><span>Play before and after</span></button></div>
+      <div class="case__meta"><p class="case__no num">01</p><h3 class="case__title">Forensic Wipe</h3><p class="case__line">A podcast take rebuilt as a studio film: set, light, captions and a mastered voice.</p><p class="credit case__credit">Studio demo. Footage: Mind Pump Show, CC BY.</p></div>
+    </li>
+    <li class="case" data-reveal data-case="reel06" data-pending>
+      <div class="case__stage case__stage--type" data-case-stage><span class="case__big" aria-hidden="true">02</span><span class="case__tag">In production</span></div>
+      <div class="case__meta"><h3 class="case__title">Inside the Suite</h3><p class="case__line">The grade, the set and the master, shown from inside the suite.</p></div>
+    </li>
+    <li class="case" data-reveal data-case="reel07" data-pending>
+      <div class="case__stage case__stage--type" data-case-stage><span class="case__big" aria-hidden="true">03</span><span class="case__tag">In production</span></div>
+      <div class="case__meta"><h3 class="case__title">Founder vs Product Ad</h3><p class="case__line">One studio, two engines: founder authority and direct-response product ads.</p></div>
+    </li>
+  </ol>
+  <!-- stamp:cases:end -->
+  </div>
+</section>
+
+<!-- 2c. Reverse selection -->
+<section class="section section--fit" id="fit" aria-labelledby="fit-title">
+  <div class="wrap fit">
+    <div class="fit__col" data-reveal>
+      <h2 class="title" id="fit-title">Who we take on</h2>
+      <p class="fit__lead">Five founding clients.</p>
+      <ul class="ticks">
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>You already record.</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>You sell something that deserves a second look.</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>You would rather approve than manage.</span></li>
+      </ul>
+    </div>
+    <div class="fit__col fit__col--no" data-reveal>
+      <h3 class="title">Not a fit</h3>
+      <ul class="ticks">
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg><span>Thirty clips a week.</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg><span>Trends, dances or stock B-roll.</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg><span>Nothing recorded yet.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -195,7 +253,7 @@
       </div>
       <p class="price"><span class="price__value" data-price-rich="pilot.price"><span class="price__cur">£</span>690</span><span class="price__unit">one-off, 4&nbsp;Reels</span></p>
       <p class="pricebox__compare" data-compare-line="pilot">4 single edits would come to <span class="num" data-price="pilot.singles_total">£760</span>. The Pilot is <span class="num" data-price="pilot.price">£690</span>. You save <strong class="num" data-price="pilot.saving">£70</strong>.</p>
-      <a class="btn btn--primary btn--block" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start the Pilot</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--primary btn--block" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request Studio Allocation</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="pricebox__fine">Invoiced in your currency. Payment by bank transfer.</p>
     </aside>
   </div>
@@ -225,7 +283,7 @@
           <button type="button" class="seg__opt" role="radio" aria-checked="false" tabindex="-1" data-currency="USD">USD</button>
         </div>
       </div>
-      <p class="core__includes" data-price-text="core.includes" aria-live="polite">Everything in Brand graphics, plus subject matte, depth separation and the two-gate review.</p>
+      <p class="core__includes" data-price-text="core.includes" aria-live="polite">Everything in Brand graphics, plus subject matte, depth separation and a second review before delivery.</p>
       <div class="core__figures">
         <p class="price"><span class="price__value" data-price-rich="core.monthly"><span class="price__cur">£</span>1<i class="sep">,</i>220</span><span class="price__unit">a month, 8&nbsp;videos</span></p>
         <dl class="ledger">
@@ -236,7 +294,7 @@
       </div>
       <div class="core__foot">
         <p class="pricebox__fine">Coming from the Pilot? The <span class="num" data-price="pilot.price">£690</span> you paid is credited in full when you upgrade within 7 days. Monthly in advance by bank transfer.</p>
-        <a class="btn btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Ask about Core 8</span></a>
+        <a class="btn btn--ghost" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request Studio Allocation</span></a>
       </div>
     </div>
   </div>
@@ -298,12 +356,14 @@
     <h2 class="display display--cta" id="start-title">Start with four Reels.</h2>
     <p class="lede lede--center">Message the studio and say what the video needs to do for the business. The reply covers how to send footage, timing and payment.</p>
     <div class="cta__actions">
-      <a class="btn btn--primary btn--large" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Message <span data-signature>dg.rychard</span> on <span data-cta-channel>Instagram</span></span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--primary btn--large" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Request Studio Allocation</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost btn--large" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start 48h Executive Pilot &middot; <span class="num" data-price="pilot.price">£690</span></span></a>
       <a class="textlink" data-email hidden href="mailto:"></a>
     </div>
-    <p class="cta__avail" data-block="availability" hidden></p>
+    <p class="cta__via">Opens a direct message to <span data-signature>dg.rychard</span> on <span data-cta-channel>Instagram</span>.</p>
+    <p class="cta__avail" data-block="availability">Five founding allocations. Updated 2026-12-06.</p>
     <figure class="portrait" data-block="portrait" hidden><span class="portrait__img" data-portrait></span><figcaption>Douglas Rychard, creative direction</figcaption></figure>
-    <p class="cta__where">Run by Douglas Rychard from Lavras, Minas Gerais, Brazil, for clients in the UK, Europe and the US.</p>
+    <p class="cta__where">Run by Douglas Rychard from Lavras, Minas Gerais, Brazil, for clients in the UK, Europe and the US.<span data-block="operation"> Replies in <span data-operation>London business hours (GMT)</span>.</span></p>
   </div>
 </section>
 
@@ -324,12 +384,13 @@
       <a href="privacy.html">Privacy</a>
     </nav>
     <div class="site-footer__credits">
-      <p>Demonstration footage: &ldquo;<a href="https://www.youtube.com/watch?v=c6jUD2kyyDA" rel="noopener">What&rsquo;s Really Going On In The Peptide Business</a>&rdquo; by Mind Pump Show (YouTube), used under <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC&nbsp;BY&nbsp;3.0</a>. Re-framed, set-extended and captioned by Rychard Studio. Mind Pump Show and its guest are not clients and do not endorse this studio.</p>
+      <p>Demonstration footage: &ldquo;<a href="https://www.youtube.com/watch?v=c6jUD2kyyDA" rel="noopener">What&rsquo;s Really Going On In The Peptide Business</a>&rdquo; by Mind Pump Show (YouTube), used under <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC&nbsp;BY&nbsp;3.0</a>. Re-framed, set-extended and captioned by Rychard Studio. Mind Pump Show and its guest do not endorse this studio.</p>
       <p>&copy; <span data-year>2026</span> Rychard Studio<span data-legal></span>.</p>
     </div>
   </div>
 </footer>
 
 <script src="js/site.js" defer></script>
+<script src="js/cases.js" defer></script>
 </body>
 </html>

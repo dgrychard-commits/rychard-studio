@@ -1,0 +1,78 @@
+{
+  "_how_it_works": "The cases gallery on the site is built only from this file. Edit freely: title, summary (the line under the title), status_label (shown on a card with no video), raw_audio_label and studio_audio_label, credit, order, published. A card turns into a before and after player on its own once before_video, after_video, poster and duration_s are filled (sync_showcase_to_web.py fills them: python sync_showcase_to_web.py reel05 --after <mp4>). A case with third_party_source true must carry a credit. After editing run publish.py.",
+  "section": {
+    "title": "Three films, one rule: your footage, directed.",
+    "nav_label": "Cases"
+  },
+  "ui": {
+    "play": "Play before and after",
+    "pending": "In production",
+    "raw_audio_label": "Raw mic",
+    "studio_audio_label": "Studio −14 LUFS"
+  },
+  "cases": [
+    {
+      "id": "reel05",
+      "title": "Forensic Wipe",
+      "summary": "A podcast take rebuilt as a studio film: set, light, captions and a mastered voice.",
+      "status_label": "In production",
+      "before_video": "media/vault/reel05-c8d2c37dd0-before.mp4",
+      "after_video": "media/vault/reel05-c8d2c37dd0-after.mp4",
+      "poster": "media/vault/reel05-c8d2c37dd0-poster",
+      "poster_widths": [
+        480,
+        720
+      ],
+      "duration_s": 21.48,
+      "raw_audio_label": "Raw mic",
+      "studio_audio_label": "Studio −14 LUFS",
+      "third_party_source": true,
+      "credit": "Studio demo. Footage: Mind Pump Show, CC BY.",
+      "published": true,
+      "order": 1,
+      "bytes": 5109666,
+      "source_sha256": "c8d2c37dd064d03907f4b207e5401c0c2a7735c0f58d366e8322790430c86faf",
+      "added_on": "2026-12-06",
+      "gate": {
+        "mecanico": null,
+        "revisao": null,
+        "nota_geral": null,
+        "forcado": true
+      }
+    },
+    {
+      "id": "reel06",
+      "title": "Inside the Suite",
+      "summary": "The grade, the set and the master, shown from inside the suite.",
+      "status_label": "In production",
+      "before_video": "",
+      "after_video": "",
+      "poster": "",
+      "poster_widths": [],
+      "duration_s": 0,
+      "raw_audio_label": "Raw mic",
+      "studio_audio_label": "Studio −14 LUFS",
+      "third_party_source": false,
+      "credit": "",
+      "published": true,
+      "order": 2
+    },
+    {
+      "id": "reel07",
+      "title": "Founder vs Product Ad",
+      "summary": "One studio, two engines: founder authority and direct-response product ads.",
+      "status_label": "In production",
+      "before_video": "",
+      "after_video": "",
+      "poster": "",
+      "poster_widths": [],
+      "duration_s": 0,
+      "raw_audio_label": "Raw mic",
+      "studio_audio_label": "Studio −14 LUFS",
+      "third_party_source": false,
+      "credit": "",
+      "published": true,
+      "order": 3
+    }
+  ]
+}
