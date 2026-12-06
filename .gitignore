@@ -1,0 +1,7 @@
+# O repositorio publico carrega so o site e a automacao de deploy/QA. Todo o resto da pasta de trabalho fica fora.
+/*
+!/.gitignore
+!/site/
+!/.github/
+__pycache__/
+*.pyc

@@ -1,0 +1,60 @@
+name: Web QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "qa = screenshots and audits, refs = measure reference sites, render = HTML to PNG/JPG"
+        type: choice
+        options: [qa, refs, render]
+        default: qa
+      url:
+        description: "Public URL to audit. Empty = serve site/ from this branch."
+        default: ""
+      pages:
+        description: "Comma-separated paths"
+        default: "/,/privacy.html"
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1 pillow==11.3.0
+          playwright install --with-deps chromium
+      - name: Install Lighthouse
+        if: inputs.mode == 'qa'
+        run: npm install -g lighthouse@12.2.1
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode }}
+          URL: ${{ inputs.url }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          set -e
+          mkdir -p _qa_out
+          if [ "$MODE" = "refs" ]; then
+            python .github/qa/web_qa_core.py refs --out _qa_out
+          elif [ "$MODE" = "render" ]; then
+            rm -rf /tmp/site && cp -r site /tmp/site && mkdir -p /tmp/site/_build && cp .github/qa/pages/* /tmp/site/_build/
+            python .github/qa/web_qa_core.py render --site /tmp/site --spec .github/qa/render_spec.json --out _qa_out
+          elif [ -n "$URL" ]; then
+            python .github/qa/web_qa_core.py qa --url "$URL" --pages "$PAGES" --out _qa_out
+          else
+            python .github/qa/web_qa_core.py qa --site site --pages "$PAGES" --out _qa_out
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-qa
+          path: _qa_out
+          retention-days: 7
