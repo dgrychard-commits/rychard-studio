@@ -1,0 +1,157 @@
+{
+ "_aviso": "GERADO por web_studio/build_pricing_json.py a partir de revenue_os/pricing_engine.py. Nao edite a mao.",
+ "table_version": "tabela-1.1",
+ "generated_on": "2026-12-06",
+ "default_currency": "GBP",
+ "currencies": [
+  "GBP",
+  "EUR",
+  "USD"
+ ],
+ "symbols": {
+  "GBP": "£",
+  "EUR": "€",
+  "USD": "$"
+ },
+ "locales": {
+  "GBP": "en-GB",
+  "EUR": "en-IE",
+  "USD": "en-US"
+ },
+ "fx_reference_date": "2026-12-04",
+ "payment": "Monthly in advance by bank transfer (Wise).",
+ "pilot": {
+  "name": "Executive Pilot Pack",
+  "reels": 4,
+  "level": 5,
+  "first_reel_hours": 48,
+  "delivery_business_days": 5,
+  "credit_pct": 100,
+  "credit_days": 7,
+  "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the £690 credited if upgrading to Core 8 within 7 days).",
+  "by_currency": {
+   "GBP": {
+    "price": 690.0,
+    "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the £690 credited if upgrading to Core 8 within 7 days).",
+    "singles_total": 760.0,
+    "single_each": 190.0,
+    "saving": 70.0
+   },
+   "EUR": {
+    "price": 790.0,
+    "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the €790 credited if upgrading to Core 8 within 7 days).",
+    "singles_total": 920.0,
+    "single_each": 230.0,
+    "saving": 130.0
+   },
+   "USD": {
+    "price": 890.0,
+    "offer_text": "First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days (with 100% of the $890 credited if upgrading to Core 8 within 7 days).",
+    "singles_total": 1000.0,
+    "single_each": 250.0,
+    "saving": 110.0
+   }
+  }
+ },
+ "core8": {
+  "name": "Core 8",
+  "pieces_per_month": 8,
+  "default_level": 5,
+  "billing": "monthly",
+  "levels": [
+   {
+    "level": 4,
+    "label": "Brand graphics",
+    "includes": "Rhythm cut, captions, licensed B-roll and motion graphics built on your brand tokens.",
+    "by_currency": {
+     "GBP": {
+      "monthly": 960.0,
+      "single_each": 150.0,
+      "singles_total": 1200.0,
+      "saving": 240.0,
+      "per_piece": 120.0,
+      "discount_pct": 20
+     },
+     "EUR": {
+      "monthly": 1150.0,
+      "single_each": 180.0,
+      "singles_total": 1440.0,
+      "saving": 290.0,
+      "per_piece": 143.75,
+      "discount_pct": 20
+     },
+     "USD": {
+      "monthly": 1250.0,
+      "single_each": 195.0,
+      "singles_total": 1560.0,
+      "saving": 310.0,
+      "per_piece": 156.25,
+      "discount_pct": 20
+     }
+    }
+   },
+   {
+    "level": 5,
+    "label": "Depth and matte",
+    "includes": "Everything in Brand graphics, plus subject matte, depth separation and the two-gate review.",
+    "by_currency": {
+     "GBP": {
+      "monthly": 1220.0,
+      "single_each": 190.0,
+      "singles_total": 1520.0,
+      "saving": 300.0,
+      "per_piece": 152.5,
+      "discount_pct": 20
+     },
+     "EUR": {
+      "monthly": 1470.0,
+      "single_each": 230.0,
+      "singles_total": 1840.0,
+      "saving": 370.0,
+      "per_piece": 183.75,
+      "discount_pct": 20
+     },
+     "USD": {
+      "monthly": 1600.0,
+      "single_each": 250.0,
+      "singles_total": 2000.0,
+      "saving": 400.0,
+      "per_piece": 200.0,
+      "discount_pct": 20
+     }
+    }
+   },
+   {
+    "level": 6,
+    "label": "Bespoke motion",
+    "includes": "Everything in Depth and matte, plus custom motion design and sound design.",
+    "by_currency": {
+     "GBP": {
+      "monthly": 1500.0,
+      "single_each": 235.0,
+      "singles_total": 1880.0,
+      "saving": 380.0,
+      "per_piece": 187.5,
+      "discount_pct": 20
+     },
+     "EUR": {
+      "monthly": 1790.0,
+      "single_each": 280.0,
+      "singles_total": 2240.0,
+      "saving": 450.0,
+      "per_piece": 223.75,
+      "discount_pct": 20
+     },
+     "USD": {
+      "monthly": 1920.0,
+      "single_each": 300.0,
+      "singles_total": 2400.0,
+      "saving": 480.0,
+      "per_piece": 240.0,
+      "discount_pct": 20
+     }
+    }
+   }
+  ]
+ }
+}

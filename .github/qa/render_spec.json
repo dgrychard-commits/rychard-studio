@@ -1,0 +1,75 @@
+[
+ {
+  "path": "/_build/og.html",
+  "w": 1200,
+  "h": 630,
+  "dsf": 1,
+  "out": "og.jpg",
+  "jpg_q": 84
+ },
+ {
+  "path": "/favicon.svg",
+  "w": 32,
+  "h": 32,
+  "dsf": 1,
+  "out": "favicon-32.png",
+  "transparent": true
+ },
+ {
+  "path": "/_build/icon.html",
+  "w": 180,
+  "h": 180,
+  "dsf": 1,
+  "out": "apple-touch-icon.png"
+ },
+ {
+  "path": "/_build/icon.html",
+  "w": 192,
+  "h": 192,
+  "dsf": 1,
+  "out": "icon-192.png"
+ },
+ {
+  "path": "/_build/icon.html",
+  "w": 512,
+  "h": 512,
+  "dsf": 1,
+  "out": "icon-512.png"
+ },
+ {
+  "path": "/_build/portal_preview.html",
+  "w": 390,
+  "h": 844,
+  "dsf": 2,
+  "out": "portal_mobile_390.jpg",
+  "jpg_q": 72,
+  "full_page": true
+ },
+ {
+  "path": "/_build/portal_preview.html",
+  "w": 768,
+  "h": 1024,
+  "dsf": 1,
+  "out": "portal_tablet_768.jpg",
+  "jpg_q": 80,
+  "full_page": true
+ },
+ {
+  "path": "/_build/portal_preview.html",
+  "w": 1440,
+  "h": 900,
+  "dsf": 1,
+  "out": "portal_desktop_1440.jpg",
+  "jpg_q": 80,
+  "full_page": true
+ },
+ {
+  "path": "/_build/portal_preview.html",
+  "w": 1920,
+  "h": 1080,
+  "dsf": 1,
+  "out": "portal_desktop_1920.jpg",
+  "jpg_q": 78,
+  "full_page": true
+ }
+]

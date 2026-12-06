@@ -1,0 +1,16 @@
+{
+  "_how_it_works": "Written by sync_showcase_to_web.py. Only pieces with an approved gate verdict are published. state: final_grade = still only; live = approved video.",
+  "hero": {
+    "state": "final_grade",
+    "peca": "reel05",
+    "status_label": "Showreel in final grade",
+    "still": "media/hero-still",
+    "still_widths": [480, 720, 1080],
+    "video": "",
+    "poster": "",
+    "credit": "Mind Pump Show, CC BY",
+    "updated_on": "2026-12-06"
+  },
+  "pieces": [],
+  "portrait": ""
+}

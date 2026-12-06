@@ -352,7 +352,8 @@ async def render_pages(site_dir: str, jobs: list) -> dict:
             await page.goto(base + j["path"].lstrip("/"), wait_until="load")
             await _settle(page, 500)
             target = page.locator(j["selector"]).first if j.get("selector") else page
-            png = await target.screenshot(type="png", omit_background=bool(j.get("transparent")))
+            extra = {"full_page": True} if j.get("full_page") and not j.get("selector") else {}
+            png = await target.screenshot(type="png", omit_background=bool(j.get("transparent")), **extra)
             if j["out"].endswith(".jpg"):
                 from PIL import Image
                 im = Image.open(io.BytesIO(png)).convert("RGB")

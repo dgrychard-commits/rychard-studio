@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dgrychard-commits.github.io/rychard-studio/sitemap.xml
