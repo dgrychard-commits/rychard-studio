@@ -302,7 +302,7 @@
     var src = $("[data-compare-source]", cmp);
     var handle = $("[data-compare-handle]", cmp);
     var legend = cmp.parentElement ? $$("[data-side]", cmp.parentElement) : [];
-    var pos = parseFloat(handle.getAttribute("aria-valuenow")) || 42;
+    var pos = parseFloat(handle.getAttribute("aria-valuenow")) || 34;
     var frame = 0;
     var grabOffset = 0;
     var dragging = false;

@@ -279,9 +279,9 @@ async def run_qa(url: str | None, site_dir: str | None, pages: list, lighthouse:
                         await b.click()
                         await page.wait_for_timeout(350)
                         cur[c] = await page.evaluate("() => [...document.querySelectorAll('[data-price]')].map(e => e.getAttribute('data-price') + '=' + e.innerText.trim().replace(/\\s+/g, ' '))")
+                        if c == "EUR":
+                            files[f"{tag}_precos_EUR.jpg"] = _jpg(await page.locator("#pilot").first.screenshot(type="png"), max_w=1280)
                 inter["moeda"] = cur
-                if cur.get("EUR"):
-                    files[f"{tag}_precos_EUR.jpg"] = _jpg(await page.locator("#pilot").first.screenshot(type="png"), max_w=1280)
                 # foco visivel: percorre com Tab
                 await page.evaluate("window.scrollTo(0,0)")
                 await page.locator("body").click(position={"x": 5, "y": 5})
