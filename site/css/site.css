@@ -154,6 +154,7 @@ strong { font-weight: 500; }
 .nav a { font-size: 0.875rem; color: var(--ink-2); text-decoration: none; padding-block: 12px; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--ink); } }
 @media (min-width: 980px) { .nav { display: flex; } }
+@media (min-width: 740px) and (max-width: 979px) { .nav { display: flex; gap: 20px; margin-right: 4px; } .nav a[href="#fit"] { display: none; } }      /* tablets keep the short links */
 @media (max-width: 419px) { .brand__name { font-size: 0.75rem; letter-spacing: 0.1em; } .site-header__bar { gap: 10px; padding-left: 12px; } .site-header .btn--small { padding: 0 13px; font-size: 0.8125rem; } }
 @media (max-width: 347px) { .brand__name { display: none; } }
 @media (max-width: 899px) { :root { --header-h: 72px; } .site-header__bar { height: 60px; } .site-header .btn--small { height: 44px; } }
@@ -330,7 +331,7 @@ strong { font-weight: 500; }
 .casecard .credit { margin-top: 20px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--hair); text-wrap: pretty; }
 
 /* empty vault: a short statement in place of a hollow device. It says what is coming and why it is not there yet. */
-.vault[data-count="0"] { padding-block: clamp(48px, 4.4vw, 60px); }
+.vault[data-count="0"] { padding-block: clamp(48px, 4.4vw, 60px); background: none; box-shadow: inset 0 1px 0 var(--hair); }      /* on the page ground, ruled off from the process above it */
 .vault__strip { display: grid; gap: 20px var(--rail-gap); }
 .vault__status { display: grid; gap: 4px; }
 .vault__state { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--ink); }
@@ -342,16 +343,15 @@ strong { font-weight: 500; }
 .vault__points dd { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 @media (min-width: 1000px) {
   .vault__strip { grid-template-columns: minmax(0, 1fr) var(--rail); align-items: end; }
-  .vault__points { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--rail); column-gap: var(--rail-gap); margin-top: 12px; }
-  .vault__points > div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; padding-block: 16px 0; }
+  .vault__points { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--rail); column-gap: var(--rail-gap); margin-top: 12px; box-shadow: inset 0 1px 0 var(--hair); }      /* one rule across the page */
+  .vault__points > div { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; padding-block: 16px 0; box-shadow: none; }
 }
 
 /* wide screens: the words on the left from the top of the section, the picture on the right, the same rhythm as the first screen */
 @media (min-width: 900px) {
   .vault__grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; grid-template-areas: "head player" "side player"; column-gap: clamp(64px, 9vw, 152px); row-gap: 0; align-items: start; }
   .vault__head { grid-area: head; padding-bottom: clamp(40px, 4.5vw, 56px); }
-  .vault__side { grid-area: side; max-width: 560px; }
-  .vault__side:has(.caselist) { align-self: end; }      /* with an index of cases the block sits at the foot, level with the controls */
+  .vault__side { grid-area: side; align-self: end; max-width: 560px; }      /* title at the top, the case at the foot, level with the controls */
   .vault__player { grid-area: player; justify-self: end; width: var(--picture); }
 }
 
@@ -413,7 +413,7 @@ strong { font-weight: 500; }
 .offer { display: grid; gap: clamp(40px, 5vw, 56px); }
 .terms { margin-top: 24px; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.5; color: var(--ink); max-width: 46ch; text-wrap: pretty; }
 .terms--second { margin-top: 14px; color: var(--ink-2); }
-.timeline { display: grid; margin-top: 40px; }
+.timeline { display: grid; }
 .timeline li { position: relative; display: grid; align-content: start; gap: 2px; padding: 0 0 22px 26px; }
 .timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px var(--ink-3); }
 .timeline li::after { content: ""; position: absolute; left: 4px; top: 22px; bottom: -2px; width: 1px; background: var(--hair-2); }
@@ -442,8 +442,9 @@ strong { font-weight: 500; }
   .timeline li::after { left: 16px; right: -14px; top: 4px; bottom: auto; width: auto; height: 1px; }
 }
 @media (min-width: 1000px) {
-  .offer { grid-template-columns: minmax(0, 1fr) var(--rail); gap: var(--rail-gap); align-items: start; }
-  .pricebox { position: sticky; top: calc(var(--header-h) + 24px); }
+  .offer { grid-template-columns: minmax(0, 1fr) var(--rail); column-gap: var(--rail-gap); align-items: start; }
+  .offer__more { grid-column: 1 / -1; }
+  .ticks { grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--rail-gap); }      /* second column on the same line as the Core 8 panel */
 }
 
 /* ------------------------------------------------------------------ core 8 */
@@ -458,7 +459,6 @@ strong { font-weight: 500; }
 .levels__opt[aria-checked="true"]::before { background: var(--accent); opacity: 1; }
 .levels__opt:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .levels__opt:hover { color: var(--ink); } }
-.levels__unit { padding-top: 12px; font-size: 0.8125rem; color: var(--ink-3); }
 .core__panel { container: corepanel / inline-size; display: grid; gap: 28px; padding: clamp(20px, 3vw, 36px); border-radius: var(--r-lg); background: var(--bg-2); box-shadow: var(--edge); }
 .core__controls { display: grid; gap: 12px; }
 .core__label { font-size: 0.8125rem; color: var(--ink-3); }
@@ -514,6 +514,7 @@ strong { font-weight: 500; }
 .facts dd { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 @media (min-width: 700px) and (max-width: 999px) { .facts { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .process { grid-template-columns: minmax(0, 1fr) var(--rail); align-items: start; } .pipeline picture { border-radius: var(--r-lg); } }
+@media (min-width: 1334px) { .facts { box-shadow: inset 0 -1px 0 var(--hair); } .facts > div { min-height: 79px; } }      /* five rows as tall as the frames beside them */
 
 /* ------------------------------------------------------------------ optional blocks (shown only when site.json has real entries) */
 .clients { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; font-family: var(--display); font-size: 1.5rem; color: var(--ink-2); }
@@ -554,8 +555,8 @@ strong { font-weight: 500; }
 .site-footer { position: relative; background: var(--void); padding-block: 40px 56px; }
 .site-footer__in { display: grid; gap: 32px; }
 .site-footer__line { margin-top: 6px; font-size: 0.875rem; color: var(--ink-3); max-width: 28ch; }
-.site-footer__links { display: grid; align-content: start; }
-.site-footer__links > div { display: flex; flex-wrap: wrap; gap: 0 32px; }
+.site-footer__links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-content: start; }      /* site links in the first column, outside links in the second */
+.site-footer__links > div { display: grid; align-content: start; justify-items: start; }
 .site-footer__links a { font-size: 0.875rem; color: var(--ink-2); text-decoration: none; padding-block: 9px; min-width: 44px; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .site-footer__links a:hover { color: var(--ink); } }
 .site-footer__credits { display: grid; gap: 10px; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-3); max-width: 56ch; text-wrap: pretty; }
@@ -564,8 +565,6 @@ strong { font-weight: 500; }
 .site-footer__in--slim { grid-template-columns: 1fr auto; align-items: center; font-size: 0.8125rem; color: var(--ink-3); }
 @media (min-width: 900px) {
   .site-footer__in:not(.site-footer__in--slim) { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: 40px; }
-  .site-footer__links { grid-template-columns: 1fr 1fr; column-gap: 24px; }      /* site links in the first column, outside links in the second */
-  .site-footer__links > div { display: grid; align-content: start; }
   .site-footer__credits { padding-top: 9px; }
 }
 @media (min-width: 1200px) { .site-footer__in:not(.site-footer__in--slim) { grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail); gap: var(--rail-gap); } }

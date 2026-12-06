@@ -188,6 +188,18 @@ def render(d: dict) -> str:
     return _player(d, cases) if cases else _empty(d)
 
 
+def _order(page: str, n: int) -> str:
+    """With cases the vault follows the first screen; with none, the process comes first and the vault is a short strip after it."""
+    marks = {k: (f"<!-- slot:{k}:start -->", f"<!-- slot:{k}:end -->") for k in ("vault", "process")}
+    if not all(m in page for pair in marks.values() for m in pair):
+        return page
+    cut = {k: page[page.index(a):page.index(b) + len(b)] for k, (a, b) in marks.items()}
+    start = min(page.index(a) for a, _ in marks.values())
+    end = max(page.index(b) + len(b) for _, b in marks.values())
+    first, second = ("vault", "process") if n else ("process", "vault")
+    return page[:start] + cut[first] + "\n\n" + cut[second] + page[end:]
+
+
 def stamp(page: str, d: dict) -> str:
     if START not in page or END not in page:
         raise ValueError("index.html has no stamp:vault markers")
@@ -200,7 +212,7 @@ def stamp(page: str, d: dict) -> str:
     nav = esc(d.get("section", {}).get("nav_label") or d.get("section", {}).get("title"))
     # the link to the vault is offered only while there is a case to open
     out = re.sub(r'<a href="#vault" data-vault-nav(?: hidden)?>[^<]*</a>', lambda m: f'<a href="#vault" data-vault-nav{"" if n else " hidden"}>{nav}</a>', out)
-    return out
+    return _order(out, n)
 
 
 def main(argv=None) -> int:

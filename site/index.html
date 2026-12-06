@@ -96,22 +96,7 @@
   </div>
 </section>
 
-<!-- 2. Case Vault: written by the publish step from data/portfolio_cases.json -->
-<section class="section vault" id="vault" aria-labelledby="vault-title" data-vault data-count="0">
-  <div class="wrap">
-    <!-- stamp:vault:start -->
-    <div class="vault__strip" data-reveal>
-      <h2 class="title" id="vault-title">Case Vault</h2>
-      <div class="vault__status">
-        <p class="vault__state"><span class="pulse" aria-hidden="true"></span>First cases in final grade</p>
-        <p class="vault__why">A case enters the vault only when it is finished and approved.</p>
-      </div>
-      <dl class="vault__points"><div><dt>Picture</dt><dd>Source and studio master in sync, with a divider you drag across the frame.</dd></div><div><dt>Sound</dt><dd>One switch between the raw microphone and the master at −14 LUFS.</dd></div><div><dt>Credit</dt><dd>Where the footage came from, shown beside the player.</dd></div></dl>
-    </div>
-    <!-- stamp:vault:end -->
-  </div>
-</section>
-
+<!-- slot:process:start -->
 <!-- 3. Process -->
 <section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
@@ -146,6 +131,25 @@
     </div>
   </div>
 </section>
+<!-- slot:process:end -->
+
+<!-- slot:vault:start -->
+<!-- 2. Case Vault: written by the publish step from data/portfolio_cases.json -->
+<section class="section vault" id="vault" aria-labelledby="vault-title" data-vault data-count="0">
+  <div class="wrap">
+    <!-- stamp:vault:start -->
+    <div class="vault__strip" data-reveal>
+      <h2 class="title" id="vault-title">Case Vault</h2>
+      <div class="vault__status">
+        <p class="vault__state"><span class="pulse" aria-hidden="true"></span>First cases in final grade</p>
+        <p class="vault__why">A case enters the vault only when it is finished and approved.</p>
+      </div>
+      <dl class="vault__points"><div><dt>Picture</dt><dd>Source and studio master in sync, with a divider you drag across the frame.</dd></div><div><dt>Sound</dt><dd>One switch between the raw microphone and the master at −14 LUFS.</dd></div><div><dt>Credit</dt><dd>Where the footage came from, shown beside the player.</dd></div></dl>
+    </div>
+    <!-- stamp:vault:end -->
+  </div>
+</section>
+<!-- slot:vault:end -->
 
 <!-- 4. Two verticals -->
 <section class="section section--raised" id="work" aria-labelledby="work-title">
@@ -205,19 +209,6 @@
       <h2 class="title" id="pilot-title">48h Executive Pilot</h2>
       <p class="terms" data-price-text="pilot.delivery_text">First mastered Reel delivered within 48 hours of receiving raw footage; full 4-Reel pack completed within 5 business days.</p>
       <p class="terms terms--second" data-price-text="pilot.credit_text">100% of the £690 is credited if you upgrade to Core 8 within 7 calendar days of Pilot delivery.</p>
-      <ol class="timeline" aria-label="Pilot timeline">
-        <li><span class="timeline__when">Day 0</span><span class="timeline__what">You send raw footage</span></li>
-        <li><span class="timeline__when">Within 48 hours</span><span class="timeline__what">First mastered Reel</span></li>
-        <li><span class="timeline__when">Within 5 business days</span><span class="timeline__what">Full 4-Reel pack: Pilot delivery</span></li>
-        <li><span class="timeline__when">Next 7 calendar days</span><span class="timeline__what">Upgrade to Core 8 with the Pilot credited in full</span></li>
-      </ol>
-      <ul class="ticks">
-        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>4 Reels cut from your own raw footage</span></li>
-        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Subject matte and depth work, checked twice before delivery</span></li>
-        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Motion graphics and captions in your brand colours and type</span></li>
-        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Audio mastered to <span class="num">&minus;14</span>&nbsp;LUFS</span></li>
-        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Direction and final review by Douglas Rychard</span></li>
-      </ul>
     </div>
 
     <aside class="pricebox" aria-label="Executive Pilot price" data-reveal>
@@ -234,6 +225,22 @@
       <a class="btn btn--primary btn--block" data-cta href="https://ig.me/m/dg.rychard" rel="noopener"><span class="btn__label">Start 48h Executive Pilot</span><svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="pricebox__fine">Invoiced in your currency. Payment by bank transfer.</p>
     </aside>
+
+    <div class="offer__more" data-reveal>
+      <ol class="timeline" aria-label="Pilot timeline">
+        <li><span class="timeline__when">Day 0</span><span class="timeline__what">You send raw footage</span></li>
+        <li><span class="timeline__when">Within 48 hours</span><span class="timeline__what">First mastered Reel</span></li>
+        <li><span class="timeline__when">Within 5 business days</span><span class="timeline__what">Full 4-Reel pack: Pilot delivery</span></li>
+        <li><span class="timeline__when">Next 7 calendar days</span><span class="timeline__what">Upgrade to Core 8 with the Pilot credited in full</span></li>
+      </ol>
+      <ul class="ticks">
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>4 Reels cut from your own raw footage</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Subject matte and depth work, checked twice before delivery</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Motion graphics and captions in your brand colours and type</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Audio mastered to <span class="num">&minus;14</span>&nbsp;LUFS</span></li>
+        <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Direction and final review by Douglas Rychard</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -251,7 +258,6 @@
           <button type="button" class="levels__opt" role="radio" aria-checked="false" tabindex="-1" data-level="6"><span class="levels__name">Bespoke motion</span><span class="num" data-price="core.l6.monthly">£1<i class="sep">,</i>500</span></button>
           <!-- stamp:levelrows:end -->
         </div>
-        <p class="levels__unit">a month, 8&nbsp;videos</p>
       </div>
     </div>
     <div class="core__panel" data-reveal>
