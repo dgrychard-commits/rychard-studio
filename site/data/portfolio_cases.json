@@ -1,78 +1,90 @@
 {
-  "_how_it_works": "The cases gallery on the site is built only from this file. Edit freely: title, summary (the line under the title), status_label (shown on a card with no video), raw_audio_label and studio_audio_label, credit, order, published. A card turns into a before and after player on its own once before_video, after_video, poster and duration_s are filled (sync_showcase_to_web.py fills them: python sync_showcase_to_web.py reel05 --after <mp4>). A case with third_party_source true must carry a credit. After editing run publish.py.",
-  "section": {
-    "title": "Three films, one rule: your footage, directed.",
-    "nav_label": "Cases"
+ "_how_it_works": "The cases gallery on the site is built only from this file. Edit freely: title, summary (the line under the title), status_label (shown on a card with no video), raw_audio_label and studio_audio_label, credit, order, published. A card turns into a before and after player on its own once before_video, after_video, poster and duration_s are filled (sync_showcase_to_web.py fills them: python sync_showcase_to_web.py reel05 --after <mp4>). A case with third_party_source true must carry a credit. After editing run publish.py.",
+ "section": {
+  "title": "Three films, one rule: your footage, directed.",
+  "nav_label": "Cases"
+ },
+ "ui": {
+  "play": "Play before and after",
+  "pending": "In production",
+  "raw_audio_label": "Raw mic",
+  "studio_audio_label": "Studio −14 LUFS"
+ },
+ "cases": [
+  {
+   "id": "reel05",
+   "title": "Forensic Wipe",
+   "summary": "A podcast take rebuilt as a studio film: set, light, captions and a mastered voice.",
+   "status_label": "In production",
+   "before_video": "media/vault/reel05-d27f312d76-before.mp4",
+   "after_video": "media/vault/reel05-d27f312d76-after.mp4",
+   "poster": "media/vault/reel05-d27f312d76-poster",
+   "poster_widths": [
+    480,
+    720
+   ],
+   "duration_s": 21.48,
+   "raw_audio_label": "Raw mic",
+   "studio_audio_label": "Studio −14 LUFS",
+   "third_party_source": true,
+   "credit": "Studio demo. Footage: Mind Pump Show, CC BY.",
+   "published": true,
+   "order": 1,
+   "bytes": 7533268,
+   "source_sha256": "d27f312d760426e526e1ed891408515d1ff71b349f0c6bcfd871151363425e2d",
+   "added_on": "2026-12-06",
+   "gate": {
+    "mecanico": null,
+    "revisao": null,
+    "nota_geral": null,
+    "forcado": true
+   }
   },
-  "ui": {
-    "play": "Play before and after",
-    "pending": "In production",
-    "raw_audio_label": "Raw mic",
-    "studio_audio_label": "Studio −14 LUFS"
+  {
+   "id": "reel06",
+   "title": "Inside the Suite",
+   "summary": "The grade, the set and the master, shown from inside the suite.",
+   "status_label": "In production",
+   "before_video": "",
+   "after_video": "",
+   "poster": "",
+   "poster_widths": [],
+   "duration_s": 0,
+   "raw_audio_label": "Raw mic",
+   "studio_audio_label": "Studio −14 LUFS",
+   "third_party_source": false,
+   "credit": "",
+   "published": true,
+   "order": 2
   },
-  "cases": [
-    {
-      "id": "reel05",
-      "title": "Forensic Wipe",
-      "summary": "A podcast take rebuilt as a studio film: set, light, captions and a mastered voice.",
-      "status_label": "In production",
-      "before_video": "media/vault/reel05-d27f312d76-before.mp4",
-      "after_video": "media/vault/reel05-d27f312d76-after.mp4",
-      "poster": "media/vault/reel05-d27f312d76-poster",
-      "poster_widths": [
-        480,
-        720
-      ],
-      "duration_s": 21.48,
-      "raw_audio_label": "Raw mic",
-      "studio_audio_label": "Studio −14 LUFS",
-      "third_party_source": true,
-      "credit": "Studio demo. Footage: Mind Pump Show, CC BY.",
-      "published": true,
-      "order": 1,
-      "bytes": 7533268,
-      "source_sha256": "d27f312d760426e526e1ed891408515d1ff71b349f0c6bcfd871151363425e2d",
-      "added_on": "2026-12-06",
-      "gate": {
-        "mecanico": null,
-        "revisao": null,
-        "nota_geral": null,
-        "forcado": true
-      }
-    },
-    {
-      "id": "reel06",
-      "title": "Inside the Suite",
-      "summary": "The grade, the set and the master, shown from inside the suite.",
-      "status_label": "In production",
-      "before_video": "",
-      "after_video": "",
-      "poster": "",
-      "poster_widths": [],
-      "duration_s": 0,
-      "raw_audio_label": "Raw mic",
-      "studio_audio_label": "Studio −14 LUFS",
-      "third_party_source": false,
-      "credit": "",
-      "published": true,
-      "order": 2
-    },
-    {
-      "id": "reel07",
-      "title": "Founder vs Product Ad",
-      "summary": "One studio, two engines: founder authority and direct-response product ads.",
-      "status_label": "In production",
-      "before_video": "",
-      "after_video": "",
-      "poster": "",
-      "poster_widths": [],
-      "duration_s": 0,
-      "raw_audio_label": "Raw mic",
-      "studio_audio_label": "Studio −14 LUFS",
-      "third_party_source": false,
-      "credit": "",
-      "published": true,
-      "order": 3
-    }
-  ]
+  {
+   "id": "reel07",
+   "title": "Founder vs Product Ad",
+   "summary": "One studio, two engines: founder authority and direct-response product ads.",
+   "status_label": "In production",
+   "before_video": "",
+   "after_video": "media/vault/reel07-c66c2babef-after.mp4",
+   "poster": "media/vault/reel07-c66c2babef-poster",
+   "poster_widths": [
+    480,
+    720
+   ],
+   "duration_s": 21.61,
+   "raw_audio_label": "Raw mic",
+   "studio_audio_label": "Studio −14 LUFS",
+   "third_party_source": true,
+   "credit": "Studio demo. Footage: Mind Pump Show, CC BY. Northpane is a fictional product.",
+   "published": true,
+   "order": 3,
+   "bytes": 5579984,
+   "source_sha256": "c66c2babef4b52186e1fe4e44633c4b6b8f5033111ec954c4a06faf33da9096f",
+   "added_on": "2026-12-06",
+   "gate": {
+    "mecanico": null,
+    "revisao": null,
+    "nota_geral": 8.9,
+    "forcado": true
+   }
+  }
+ ]
 }

@@ -21,10 +21,11 @@ import sys
 from pathlib import Path
 
 START, END = "<!-- stamp:cases:start -->", "<!-- stamp:cases:end -->"
-MEDIA = ("before_video", "after_video", "poster")
+MEDIA = ("after_video", "poster")          # before_video is optional: without it the card is a single-video player
 SIZES = "(min-width: 900px) 360px, (min-width: 600px) 340px, 88vw"
 DEFAULT_UI = {
     "play": "Play before and after",
+    "play_solo": "Play the film",
     "pending": "In production",
     "raw_audio_label": "Raw mic",
     "studio_audio_label": "Studio −14 LUFS",
@@ -74,7 +75,7 @@ def media_refs(d: dict) -> list[str]:
     for c in published(d):
         if not has_media(c):
             continue
-        out += [c["before_video"], c["after_video"]]
+        out += [c["after_video"]] + ([c["before_video"]] if str(c.get("before_video") or "").strip() else [])
         for w in c.get("poster_widths") or []:
             out += [f"{c['poster']}-{w}.{e}" for e in ("avif", "webp", "jpg")]
     return out
@@ -97,12 +98,14 @@ def card(c: dict, n: int, ui: dict) -> str:
     title, line = esc(c["title"]), esc(c["summary"])
     pending = str(c.get("status_label") or ui.get("pending") or DEFAULT_UI["pending"])
     if has_media(c):
-        alt = f"Poster frame of {c['title']}: the studio master, with a before and after player."
+        solo = not str(c.get("before_video") or "").strip()
+        label = ui.get("play_solo", DEFAULT_UI["play_solo"]) if solo else ui.get("play", DEFAULT_UI["play"])
+        alt = f"Poster frame of {c['title']}: the studio master, with a " + ("video player." if solo else "before and after player.")
         stage = (f'<div class="case__stage" data-case-stage>{_picture(c, alt)}'
-                 f'<button type="button" class="case__play" data-case-play aria-label="{esc(ui.get("play", DEFAULT_UI["play"]))}: {title}">'
+                 f'<button type="button" class="case__play" data-case-play aria-label="{esc(label)}: {title}">'
                  f'<svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>'
-                 f'<span>{esc(ui.get("play", DEFAULT_UI["play"]))}</span></button></div>')
-        attrs = (f' data-has-video data-before="{esc(c["before_video"])}" data-after="{esc(c["after_video"])}" data-poster="{esc(c["poster"])}"'
+                 f'<span>{esc(label)}</span></button></div>')
+        attrs = (f' data-has-video{"" if solo else " data-before=" + chr(34) + esc(c["before_video"]) + chr(34)} data-after="{esc(c["after_video"])}" data-poster="{esc(c["poster"])}"'
                  f' data-raw-label="{esc(c.get("raw_audio_label") or ui.get("raw_audio_label") or DEFAULT_UI["raw_audio_label"])}"'
                  f' data-studio-label="{esc(c.get("studio_audio_label") or ui.get("studio_audio_label") or DEFAULT_UI["studio_audio_label"])}"')
     else:

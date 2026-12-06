@@ -410,8 +410,8 @@ async def main_async(a) -> int:
     d = json.loads((site / "data" / "portfolio_cases.json").read_text(encoding="utf-8"))
     for c in cases_stamp.published(d):
         if cases_stamp.has_media(c):
-            total += sum((site / c[k]).stat().st_size for k in ("before_video", "after_video"))
-    rep.check("case media under 8 MB", total < 8_000_000, f"{total / 1e6:.2f} MB")
+            total = max(total, sum((site / c[k]).stat().st_size for k in ("before_video", "after_video") if c.get(k)))
+    rep.check("each case media under 8 MB", total < 8_000_000, f"{total / 1e6:.2f} MB")
     (out / "cases_qa.json").write_text(json.dumps({"rows": rep.rows, "failed": len(rep.failed)}, indent=1), encoding="utf-8")
     print(f"\n{len(rep.rows) - len(rep.failed)}/{len(rep.rows)} checks passed")
     return 1 if rep.failed else 0

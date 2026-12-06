@@ -40,7 +40,8 @@
     var btnSound = $("[data-sound]", bar);
     var nowEl = $("[data-sound-now]", bar);
     var nextEl = $("[data-sound-next]", bar);
-    var ab = MODE === "ab";
+    var solo = !d.before;             /* a film with no "before": one video, no divider, the sound button only mutes and unmutes */
+    var ab = MODE === "ab" && !solo;
     var labels = { 1: d.rawLabel || "Raw mic", 2: d.studioLabel || "Studio −14 LUFS" };
     var vS = null, vR = null;
     var sound = 0;                    /* 0 off, 1 raw, 2 studio */
@@ -55,7 +56,7 @@
       v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
       v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; v.disablePictureInPicture = true;
-      v.preload = conn.saveData ? "none" : "auto";
+      v.preload = solo ? "metadata" : (conn.saveData ? "none" : "auto");
       v.addEventListener("playing", function () { v.setAttribute("data-live", ""); });
       v.addEventListener("error", fail);
       v.src = src;
@@ -63,8 +64,8 @@
     }
     function attach() {
       if (vS || failed) return;
-      vS = mk(d.after); vR = mk(d.before);
-      layerStudio.appendChild(vS); layerRaw.appendChild(vR);
+      vS = mk(d.after); vR = solo ? null : mk(d.before);
+      layerStudio.appendChild(vS); if (vR) layerRaw.appendChild(vR);
       if (ab) { cmp.setAttribute("data-ab", ""); cmp.setAttribute("data-view", "studio"); vR.preload = "none"; }
       cmp.setAttribute("data-media", "video");
     }
@@ -80,7 +81,7 @@
     }
 
     function view() { return cmp.getAttribute("data-view") === "source" ? vR : vS; }
-    function clockV() { return ab ? view() : (sound === 1 ? vR : vS); }
+    function clockV() { return ab ? view() : (sound === 1 && vR ? vR : vS); }
     function otherV() { return clockV() === vS ? vR : vS; }
     function ready(v) { return v && v.readyState >= 3; }
 
@@ -113,7 +114,7 @@
       if (!vS) return;
       if (current && current !== self) current.yield();
       current = self;
-      var vs = ab ? [view()] : [vS, vR];
+      var vs = ab ? [view()] : (vR ? [vS, vR] : [vS]);
       var t = (clockV() || vS).currentTime || 0;
       vs.forEach(function (v) { if (!ab && Math.abs(v.currentTime - t) > 0.05) { try { v.currentTime = t; } catch (e) { /* not seekable yet */ } } });
       var ps = vs.map(function (v) { var p = v.play(); return p && p.then ? p : Promise.resolve(); });
@@ -136,6 +137,14 @@
     /* ---- sound */
     function paintSound() {
       var on = sound > 0;
+      if (solo) {
+        btnSound.toggleAttribute("data-on", on);
+        icon(btnSound, on ? "i-sound" : "i-mute");
+        nowEl.textContent = on ? "Sound on" : "Sound off";
+        nextEl.textContent = on ? "Tap to mute" : "Tap to listen";
+        btnSound.setAttribute("aria-label", on ? "Sound on. Mute." : "Sound off. Turn the sound on.");
+        return;
+      }
       btnSound.toggleAttribute("data-on", on);
       icon(btnSound, on ? "i-sound" : "i-mute");
       var next = sound === 1 ? 2 : 1;
@@ -145,6 +154,7 @@
     }
     function applySound() {
       if (!vS) return;
+      if (solo) { vS.muted = sound === 0; vS.volume = 1; return; }
       vR.muted = sound !== 1; vS.muted = sound !== 2;
       if (sound === 0) { vR.muted = true; vS.muted = true; }
       vS.volume = 1; vR.volume = 1;
@@ -161,6 +171,7 @@
     function cycleSound() {
       attach();
       if (!vS) return;
+      if (solo) { sound = sound ? 0 : 2; applySound(); paintSound(); say(sound ? "Sound on" : "Sound off"); if (!playing) { intent = true; start(); } return; }
       sound = sound === 1 ? 2 : 1;
       if (ab) setView(sound === 1 ? "source" : "studio");
       applySound();
@@ -203,7 +214,7 @@
   function dataOf(c, autoplay) {
     return { before: c.before_video, after: c.after_video, rawLabel: c.raw_audio_label, studioLabel: c.studio_audio_label, autoplay: autoplay };
   }
-  function hasMedia(c) { return c && c.before_video && c.after_video && c.poster && Number(c.duration_s) > 0; }
+  function hasMedia(c) { return c && c.after_video && c.poster && Number(c.duration_s) > 0; }
 
   function mountMain(cases) {
     var fig = $("[data-compare-case]");
@@ -231,17 +242,20 @@
       var poster = $("img", stage);
       var s1 = doc.createElement("div"); s1.className = "compare__layer compare__studio"; s1.setAttribute("data-compare-studio", "");
       if (poster) { var im = poster.cloneNode(false); im.className = "compare__img"; im.alt = ""; im.setAttribute("aria-hidden", "true"); im.removeAttribute("loading"); s1.appendChild(im); }
-      var s2 = doc.createElement("div"); s2.className = "compare__layer compare__source"; s2.setAttribute("data-compare-source", "");
-      cmp.appendChild(s1); cmp.appendChild(s2);
-      cmp.appendChild($("[data-compare-handle]", tplCmp).cloneNode(true));
+      cmp.appendChild(s1);
+      if (c.before_video) {
+        var s2 = doc.createElement("div"); s2.className = "compare__layer compare__source"; s2.setAttribute("data-compare-source", "");
+        cmp.appendChild(s2);
+        cmp.appendChild($("[data-compare-handle]", tplCmp).cloneNode(true));
+      } else cmp.setAttribute("data-solo", "");
       var bar = tplBar.cloneNode(true); bar.hidden = false;
       var st = doc.createElement("p"); st.className = "sr-only"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
       wrap.appendChild(cmp); wrap.appendChild(bar); wrap.appendChild(st);
       stage.replaceWith(wrap);
-      if (window.RS && window.RS.initCompare) window.RS.initCompare(cmp);
+      if (c.before_video && window.RS && window.RS.initCompare) window.RS.initCompare(cmp);
       var p = Player(cmp, bar, Object.assign(dataOf(c, true), { userStarted: true }), st);
       p.onfail = function () { wrap.replaceWith(stage); };
-      var h = $("[data-compare-handle]", cmp); if (h) h.setAttribute("aria-label", "Before and after divider, " + c.title);
+      var h = $("[data-compare-handle]", cmp); if (h && c.before_video) h.setAttribute("aria-label", "Before and after divider, " + c.title);
       li.setAttribute("data-playing", "");
     };
     btn.addEventListener("click", open, { once: true });
