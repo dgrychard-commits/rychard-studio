@@ -378,3 +378,6 @@ strong { font-weight: 500; }
 /* ------------------------------------------------------------------ small screens: the frame reaches the first screen; short level labels */
 @media (max-width: 599px) { .hero__more { display: none; } .hero__note { margin-top: 16px; } .hero__grid { gap: 32px; } }
 @media (max-width: 479px) { .seg__more { display: none; } }
+
+/* captions sit above the soft shadow of the frame they describe (a positioned frame paints over in-flow siblings and was dimming the text unevenly) */
+.credit, .compare__legend { position: relative; z-index: 1; }
