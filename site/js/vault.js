@@ -7,8 +7,9 @@
 
    Everything shown (titles, labels, messages) comes from the JSON block stamped into the page from data/portfolio_cases.json. */
 
-const SYNC_HARD = 0.05;      /* s: beyond this the follower is re-seated on the clock */
-const SYNC_SOFT = 0.012;     /* s: beyond this a muted follower is nudged, by 8% at most */
+const SYNC_HARD = 0.05;      /* s: a paused picture further than this from the clock is seated before it plays */
+const SYNC_SEAT = 0.4;       /* s: a playing picture is only re-seated beyond this; a seek costs more time than it saves on small gaps */
+const SYNC_SOFT = 0.012;     /* s: beyond this the silent picture changes speed until it is back in step */
 const LOAD_TIMEOUT = 15000;
 const HAS_RVFC = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
@@ -203,12 +204,13 @@ export function mount(root, seg) {
   function loop(g) {
     if (g !== gen || !m || state !== "playing") return;
     const c = clockOf(), t = c.currentTime, now = performance.now();
+    if (c.playbackRate !== 1) c.playbackRate = 1;                  /* the clock always runs at true speed, also when it was the follower a moment ago */
     if (mode === "dual" && !scrubbing) {
       m.all.forEach((e) => {
         if (e === c || e.seeking) return;
         const d = e.currentTime - t;
-        if (Math.abs(d) > SYNC_HARD && now - (e._seated || 0) > 400) { e._seated = now; e.playbackRate = 1; try { e.currentTime = t; } catch (_) { /* not seekable yet */ } }
-        else if (Math.abs(d) > SYNC_SOFT && e.muted) e.playbackRate = 1 - Math.max(-0.08, Math.min(0.08, d * 1.6));   /* a silent picture closes the gap in well under a second */
+        if (Math.abs(d) > SYNC_SEAT && now - (e._seated || 0) > 800) { e._seated = now; e.playbackRate = 1; try { e.currentTime = t; } catch (_) { /* not seekable yet */ } }
+        else if (Math.abs(d) > SYNC_SOFT && e.muted) e.playbackRate = 1 - Math.max(-0.25, Math.min(0.25, d * 2.5));   /* proportional: a tenth of a second is gone in about one second, with no seek */
         else if (e.playbackRate !== 1) e.playbackRate = 1;
       });
     }
@@ -310,7 +312,7 @@ export function mount(root, seg) {
     if (mode === "ab" && next !== "off") { setView(next === "raw" ? "source" : "studio", true); return; }
     if (!m) return;
     const c = clockOf();                                           /* the new audible element becomes the clock: seat it first */
-    if (Math.abs(c.currentTime - before) > SYNC_HARD) { try { c.currentTime = before; } catch (_) { /* keeps its own time */ } }
+    if (Math.abs(c.currentTime - before) > SYNC_SEAT) { try { c.currentTime = before; } catch (_) { /* keeps its own time */ } }   /* never seek the side that is about to be heard for a gap nobody can hear */
     applySound();
   }
   function setView(next, fromSound) {
