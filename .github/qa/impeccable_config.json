@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "reason": "Brand type specified by the studio owner: Instrument Serif, Geist and Geist Mono."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "reason": "Brand type specified by the studio owner: Instrument Serif, Geist and Geist Mono."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "reason": "Brand type specified by the studio owner: Instrument Serif, Geist and Geist Mono."
+      }
+    ]
+  }
+}

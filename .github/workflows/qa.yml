@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "qa = screenshots and audits, refs = measure reference sites, render = HTML to PNG/JPG"
+        description: "qa = screenshots and audits, gate = gate stills and player proof plus qa, refs = measure reference sites, render = HTML to PNG/JPG"
         type: choice
-        options: [qa, refs, render]
+        options: [qa, gate, refs, render]
         default: qa
       url:
         description: "Public URL to audit. Empty = serve site/ from this branch."
@@ -32,8 +32,11 @@ jobs:
           pip install playwright==1.49.1 pillow==11.3.0
           playwright install --with-deps chromium
       - name: Install Lighthouse
-        if: inputs.mode == 'qa'
+        if: inputs.mode == 'qa' || inputs.mode == 'gate'
         run: npm install -g lighthouse@12.2.1
+      - name: Install ffmpeg (synthetic test clips, QA machine only)
+        if: inputs.mode == 'gate'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Run
         env:
           MODE: ${{ inputs.mode }}
@@ -47,11 +50,38 @@ jobs:
           elif [ "$MODE" = "render" ]; then
             rm -rf /tmp/site && cp -r site /tmp/site && mkdir -p /tmp/site/_build && cp .github/qa/pages/* /tmp/site/_build/
             python .github/qa/web_qa_core.py render --site /tmp/site --spec .github/qa/render_spec.json --out _qa_out
+          elif [ "$MODE" = "gate" ]; then
+            GATE=0
+            python .github/qa/gate_qa.py --site site --out _qa_out/gate || GATE=1
+            python .github/qa/web_qa_core.py qa --site site --pages "$PAGES" --out _qa_out
+            exit $GATE
           elif [ -n "$URL" ]; then
             python .github/qa/web_qa_core.py qa --url "$URL" --pages "$PAGES" --out _qa_out
           else
             python .github/qa/web_qa_core.py qa --site site --pages "$PAGES" --out _qa_out
           fi
+      - name: Impeccable detector in a real browser
+        if: always() && (inputs.mode == 'qa' || inputs.mode == 'gate')
+        continue-on-error: true
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          V=0.1.16
+          B=https://github.com/pbakaus/impeccable/releases/download/engine-v$V/impeccable-linux-x64
+          curl -fsSL --retry 2 -o /tmp/impeccable "$B"
+          curl -fsSL --retry 2 -o /tmp/impeccable.sha256 "$B.sha256"
+          echo "$(cut -d' ' -f1 /tmp/impeccable.sha256)  /tmp/impeccable" | sha256sum -c -
+          chmod +x /tmp/impeccable
+          mkdir -p /tmp/imp/.impeccable _qa_out
+          cp .github/qa/impeccable_config.json /tmp/imp/.impeccable/config.json
+          OUT="$GITHUB_WORKSPACE/_qa_out"
+          if [ -n "$URL" ]; then TARGET="$URL"; else (python3 -m http.server 8099 --bind 127.0.0.1 --directory site >/dev/null 2>&1 &); sleep 1; TARGET="http://127.0.0.1:8099/"; fi
+          cd /tmp/imp
+          for VP in 1280x800 390x844; do
+            /tmp/impeccable detect --json --viewport $VP "$TARGET" > "$OUT/impeccable_index_$VP.json" 2> "$OUT/impeccable_index_$VP.log" || true
+          done
+          /tmp/impeccable detect --json "${TARGET%/}/privacy.html" > "$OUT/impeccable_privacy.json" 2> "$OUT/impeccable_privacy.log" || true
+          head -c 600 "$OUT"/impeccable_*.log || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

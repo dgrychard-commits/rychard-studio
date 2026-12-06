@@ -1,0 +1,139 @@
+{
+  "_how_it_works": "The Case Vault on the site is built only from this file. Nothing about a case is typed in the HTML. A case appears when published is true AND title, before_video, after_video, poster and duration_s are filled. sync_showcase_to_web.py fills the media fields and flips published once a piece passes Gate 2. credit is mandatory when third_party_source is true and is always shown next to the player. After editing run publish.py.",
+  "section": {
+    "nav_label": "Case Vault",
+    "title": "Case Vault",
+    "lede": "Each case plays the source footage against the studio master, frame for frame. Drag the divider across the picture and switch the sound between the raw microphone and the master."
+  },
+  "ui": {
+    "cases_label": "Cases",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "play_case": "Play case: {title}",
+    "loading": "Loading…",
+    "error": "This case did not load.",
+    "retry": "Try again",
+    "source": "SOURCE",
+    "studio": "STUDIO",
+    "divider": "Divider between source and studio",
+    "divider_value": "{source}% source, {studio}% studio",
+    "position": "Position in the case",
+    "sound": "Sound",
+    "sound_off": "Off",
+    "picture": "Picture",
+    "single_stream_note": "On this device the two pictures play one at a time. Switching keeps the timecode."
+  },
+  "empty": {
+    "status": "First cases in final grade",
+    "body": "Nothing enters the vault until it passes both review gates, so it opens with finished work only. Each case will carry the three things below.",
+    "points": [
+      {"term": "Picture", "text": "Source and studio master in sync, with a divider you drag across the frame."},
+      {"term": "Sound", "text": "One switch between the raw microphone and the master at −14 LUFS."},
+      {"term": "Credit", "text": "Where the footage came from, shown beside the player."}
+    ]
+  },
+  "cases": [
+    {
+      "id": "reel05",
+      "title": "Podcast answer, rebuilt",
+      "summary": "One answer from a long-form podcast, re-framed for vertical, placed in a built 3D set, captioned and mastered.",
+      "mode": "authority",
+      "before_video": "",
+      "after_video": "",
+      "poster": "",
+      "raw_audio": "",
+      "studio_audio": "",
+      "raw_audio_label": "RAW MIC",
+      "studio_audio_label": "STUDIO −14 LUFS",
+      "duration_s": 0,
+      "third_party_source": true,
+      "credit": "Studio demo. Source: Mind Pump Show (CC BY).",
+      "published": false,
+      "order": 1
+    },
+    {
+      "id": "reel06",
+      "title": "",
+      "summary": "",
+      "mode": "authority",
+      "before_video": "",
+      "after_video": "",
+      "poster": "",
+      "raw_audio": "",
+      "studio_audio": "",
+      "raw_audio_label": "RAW MIC",
+      "studio_audio_label": "STUDIO −14 LUFS",
+      "duration_s": 0,
+      "third_party_source": false,
+      "credit": "",
+      "published": false,
+      "order": 2
+    },
+    {
+      "id": "reel07",
+      "title": "",
+      "summary": "",
+      "mode": "direct-response",
+      "before_video": "",
+      "after_video": "",
+      "poster": "",
+      "raw_audio": "",
+      "studio_audio": "",
+      "raw_audio_label": "RAW MIC",
+      "studio_audio_label": "STUDIO −14 LUFS",
+      "duration_s": 0,
+      "third_party_source": false,
+      "credit": "",
+      "published": false,
+      "order": 3
+    }
+  ],
+  "modes": {
+    "authority": "Executive Authority",
+    "direct-response": "Direct-Response Ad"
+  },
+  "_exemplo": [
+    {
+      "_comentario": "EXAMPLE ONLY, never shown. Copy this object into cases, change every value and set published to true. Paths are relative to the site folder. A client piece carries no credit unless the client asks for one.",
+      "id": "client-authority-01",
+      "title": "Founder update, directed",
+      "summary": "One line on what was sent and what came back.",
+      "mode": "authority",
+      "before_video": "media/vault/client-authority-01-before.mp4",
+      "after_video": "media/vault/client-authority-01-after.mp4",
+      "poster": "media/vault/client-authority-01-poster",
+      "poster_widths": [480, 720, 1080],
+      "poster_alt": "Describe the poster frame in one sentence.",
+      "raw_audio": "",
+      "studio_audio": "",
+      "raw_audio_label": "RAW MIC",
+      "studio_audio_label": "STUDIO −14 LUFS",
+      "duration_s": 24.0,
+      "third_party_source": false,
+      "credit": "",
+      "published": false,
+      "order": 10
+    },
+    {
+      "_comentario": "EXAMPLE ONLY, never shown. A direct-response piece with separate audio files: when raw_audio and studio_audio are filled the two videos stay muted and these files carry the sound. On iPhone the player uses each video's own track, so keep an audio track inside both videos as well.",
+      "id": "brand-ad-01",
+      "title": "Product ad, two hooks",
+      "summary": "One line on the product footage and the cut.",
+      "mode": "direct-response",
+      "before_video": "media/vault/brand-ad-01-before.mp4",
+      "after_video": "media/vault/brand-ad-01-after.mp4",
+      "poster": "media/vault/brand-ad-01-poster-720.jpg",
+      "poster_alt": "Describe the poster frame in one sentence.",
+      "raw_audio": "media/vault/brand-ad-01-raw.m4a",
+      "studio_audio": "media/vault/brand-ad-01-studio.m4a",
+      "raw_audio_label": "RAW MIC",
+      "studio_audio_label": "STUDIO −14 LUFS",
+      "duration_s": 18.5,
+      "third_party_source": true,
+      "credit": "Footage: name of the source and its licence.",
+      "published": false,
+      "order": 11
+    }
+  ]
+}

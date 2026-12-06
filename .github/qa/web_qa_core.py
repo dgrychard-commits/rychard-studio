@@ -117,7 +117,7 @@ JS_CONTRAST = r"""
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
   const over = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 });
   const bgOf = (el) => { let stack = []; let p = el; let onMedia = false; while (p && p.nodeType === 1) { const s = getComputedStyle(p); if (s.backgroundImage && s.backgroundImage !== 'none' && /url\(/.test(s.backgroundImage)) onMedia = true; if (p.hasAttribute && p.hasAttribute('data-on-media')) onMedia = true; const c = parse(s.backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a >= 1) break; } p = p.parentElement; }
-    let base = { r: 9, g: 9, b: 11, a: 1 }; for (let i = stack.length - 1; i >= 0; i--) base = over(stack[i], base); return { bg: base, onMedia }; };
+    let base = { r: 5, g: 5, b: 8, a: 1 }; for (let i = stack.length - 1; i >= 0; i--) base = over(stack[i], base); return { bg: base, onMedia }; };
   const out = []; const seen = new Set();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) { const n = walker.currentNode; const t = n.textContent.trim(); if (t.length < 2) continue; const el = n.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
