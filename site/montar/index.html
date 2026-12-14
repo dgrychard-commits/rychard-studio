@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>Monte seu app no Acrux</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@500..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../acrux/public/acrux.css">
+<link rel="stylesheet" href="../acrux/public/funnel.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><svg viewBox="1.5 1.5 29 29" aria-hidden="true"><path d="M5.9 14.19 23.9 2.94V11L5.9 22.25Z"/><path d="M8.1 26.25 26.1 15v14.06h-18Z"/></svg><span>Acrux</span></a><a class="btn ghost" id="signin" href="../app/">Entrar</a></header>
+<main class="funnel">
+  <section class="work">
+    <nav class="steps" aria-label="Etapas"><button type="button" data-go="1">Rotina</button><button type="button" data-go="2">Montagem</button><button type="button" data-go="3">Plano</button><button type="button" data-go="4">Conta</button></nav>
+
+    <div class="step stack" data-step="1">
+      <h1>Monte seu app a partir do que trava o seu dia</h1>
+      <p class="muted">Responda duas perguntas. A sugestão de módulos sai delas, e você muda o que quiser depois.</p>
+      <h2>Como é a sua rotina hoje?</h2>
+      <div class="chips" id="routine"></div>
+      <h2>Onde você mais trava? <span class="small">Pode marcar vários.</span></h2>
+      <div class="chips" id="pains"></div>
+    </div>
+
+    <div class="step stack" data-step="2">
+      <h1>Ligue só o que você vai usar</h1>
+      <div class="list" id="modules"></div>
+      <label class="field">Foco principal<select id="focus"></select></label>
+      <div class="stack" id="x-habits"><h2>Hábitos para começar</h2><div class="chips" id="habits"></div></div>
+      <div class="stack" id="x-finance"><h2>Bancos que você usa <span class="small">A conexão é feita depois, dentro do app.</span></h2><div class="chips" id="banks"></div>
+        <h2>Teto mensal por categoria <span class="small">Opcional. Só gravamos o que você digitar.</span></h2><div class="grid2" id="budgets"></div></div>
+      <div class="stack"><h2>Metas iniciais</h2><div class="chips" id="goals"></div>
+        <label class="field">Ou escreva a sua<input type="text" id="owngoal" maxlength="120" placeholder="Uma meta para os próximos 3 meses"></label></div>
+    </div>
+
+    <div class="step stack" data-step="3">
+      <h1>Escolha como quer começar</h1>
+      <p class="muted">Nenhum cartão e nenhum pagamento agora. Os valores dos planos pagos ainda não foram definidos.</p>
+      <div class="plans" id="plans">
+        <label><input type="radio" name="plan" value="trial" checked><b>14 dias grátis</b><span>Para testar o app montado do seu jeito.</span></label>
+        <label><input type="radio" name="plan" value="monthly"><b>Mensal</b><span>Valor a definir</span></label>
+        <label><input type="radio" name="plan" value="annual"><b>Anual</b><span>Valor a definir</span></label>
+      </div>
+    </div>
+
+    <div class="step" data-step="4" id="box">
+      <form class="stack" id="f">
+        <h1 id="t4">Crie sua conta</h1>
+        <p class="muted" id="d4">Seu app é criado com o que você montou.</p>
+        <label class="field" data-reg>Nome<input type="text" name="name" autocomplete="name" maxlength="80"></label>
+        <label class="field" data-mail>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label class="field" data-reg>Senha (mínimo de 8 caracteres)<input type="password" name="password" autocomplete="new-password" minlength="8"></label>
+        <p class="small" data-reg>Não há envio de e-mail. Você recebe um código de recuperação, mostrado uma única vez.</p>
+        <p class="msg" role="alert"></p>
+        <div><button class="btn primary" type="submit" id="send">Criar minha conta</button></div>
+      </form>
+    </div>
+
+    <div class="row between" id="navrow"><button type="button" class="btn" id="back">Voltar</button><button type="button" class="btn primary" id="next">Continuar</button></div>
+  </section>
+
+  <aside class="preview" aria-label="Prévia do seu app">
+    <div class="row between"><h2>Prévia do seu app</h2><span class="small" id="count"></span></div>
+    <div class="win">
+      <ul class="side" id="p-side"></ul>
+      <div class="board">
+        <div class="small">Farol do dia</div>
+        <div class="cards" id="p-cards"></div>
+        <div id="p-goals-box"><div class="small">Metas e pontos de partida</div><ul class="lines" id="p-goals"></ul></div>
+        <div id="p-banks-box"><div class="small">Bancos a conectar</div><div class="tags" id="p-banks"></div></div>
+      </div>
+    </div>
+  </aside>
+</main>
+<script src="../live-link.js"></script>
+<script>
+  (async () => {
+    // Sem computador ligado, as etapas 1 a 3 seguem funcionando e a 4 explica.
+    window.ACRUX_API_BASE = (await window.liveBase('acrux')) || 'https://offline.invalid'
+    for (const name of ['common.js', 'funnel.js']) {
+      await new Promise((done, fail) => {
+        const el = document.createElement('script')
+        el.src = '../acrux/public/' + name
+        el.onload = done
+        el.onerror = fail
+        document.body.appendChild(el)
+      })
+    }
+  })()
+</script>
+</body>
+</html>

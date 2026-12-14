@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Acrux Pessoal</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+  :root { color-scheme: dark }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101014; color: #f4f3ef; font: 16px/1.55 system-ui, sans-serif }
+  main { width: min(30rem, 100% - 3rem) }
+  h1 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 .5rem }
+  p { color: #a1a1aa; margin: 0 0 1.5rem }
+  a, button { font: inherit; border-radius: 10px; padding: .65rem 1rem; border: 1px solid #3f3f46; background: transparent; color: inherit; cursor: pointer; text-decoration: none; display: inline-block }
+  button.main { background: #f4f3ef; color: #101014; border-color: #f4f3ef }
+  :focus-visible { outline: 2px solid #f4f3ef; outline-offset: 2px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Acrux Pessoal</h1>
+  <p id="msg" role="status">Procurando o computador ligado...</p>
+  <div id="actions" hidden><button class="main" id="retry">Tentar de novo</button> <a href="../">Voltar ao site</a></div>
+</main>
+<script src="../live-link.js"></script>
+<script>
+  const msg = document.getElementById('msg'), actions = document.getElementById('actions')
+  async function go() {
+    actions.hidden = true
+    msg.textContent = 'Procurando o computador ligado...'
+    const base = await window.liveBase('acrux')
+    if (base) { msg.textContent = 'Conectado. Abrindo...'; location.replace(base + '/login'); return }
+    msg.textContent = 'O computador que roda este sistema está desligado ou sem internet agora. Tente mais tarde.'
+    actions.hidden = false
+  }
+  document.getElementById('retry').addEventListener('click', go)
+  go()
+</script>
+</body>
+</html>
