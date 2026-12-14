@@ -169,6 +169,6 @@
     document.querySelector('.steps').hidden = true;
     showRecovery($('#box'), r.recoveryCode, enterApp);
   });
-  $('#signin').href = base ? base + '/login' : 'login';
+  $('#signin').href = base && !base.endsWith('.invalid') ? base + '/login' : '../app/';
   render();
 })();
